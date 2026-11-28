@@ -61,6 +61,30 @@ npm run dev             # http://localhost:3000
 
 Required env vars: `DATABASE_URL`, `DIRECT_URL`, Clerk keys, Stripe keys, `SENDGRID_API_KEY`. Optional: Sentry DSN. See [SETUP.md](SETUP.md) for details.
 
+## Daily Slack site digest
+
+A Vercel cron calls `GET /api/cron/site-digest` at 01:00 UTC (8:00 AM Bangkok) and posts the previous Bangkok day's snapshot to Slack.
+
+Ryan adds these in the Vercel project after review. This repo does not set the values.
+
+| Env var | Required | Purpose |
+| --- | --- | --- |
+| `SLACK_DIGEST_WEBHOOK_URL` | For posts | Incoming webhook for `#tpp-site-digest`. Until it is set, the cron returns success and posts nothing. |
+| `VERCEL_TOKEN` | No | Read-only token for Web Analytics and the latest production deployment. Without it, the message says traffic was skipped. |
+| `CRON_SECRET` | Yes | Already used by the other crons. |
+
+Dry run locally. This prints the message and never posts to Slack, even when the webhook is set:
+
+```bash
+npm run digest:dry-run
+```
+
+The script reads `.env` and `.env.local` when they exist. With the dev server running, this also skips the post:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" "http://localhost:3000/api/cron/site-digest?dryRun=1"
+```
+
 ## Key Directories
 
 ```
