@@ -10,7 +10,6 @@ import {
   JANUARY_FULL_LINK,
   JANUARY_PHUKET_EXTENSION_LINK,
   primaryCheckout,
-  reservePathForTrip,
 } from '@/lib/trips/payment-links';
 
 const HOTEL_BRAND =
@@ -107,8 +106,53 @@ describe('2027 public catalog', () => {
   });
 });
 
+const LATER_FLAGSHIP_LINKS = {
+  'vietnam-mar-18-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4671906a8b62055dab60',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c46ba906a8b62055dab61',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4747906a8b62055dab63',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4752906a8b62055dab64',
+  },
+  'koh-chang-apr-12-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c47af21a48a3872d2a460',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c47c021a48a3872d2a461',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c47cb906a8b62055dab66',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c47de21a48a3872d2a463',
+  },
+  'chiang-mai-may-6-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c47e821a48a3872d2a464',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c47fc21a48a3872d2a465',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4806906a8b62055dab68',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c481821a48a3872d2a466',
+  },
+  'hua-hin-aug-19-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c492721a48a3872d2a469',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c49ac906a8b62055dab6b',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c49ba21a48a3872d2a46c',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c49cb21a48a3872d2a46d',
+  },
+  'chiang-mai-sep-16-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c49d321a48a3872d2a46e',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c49e2906a8b62055dab6c',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c49ea906a8b62055dab6d',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c49f2906a8b62055dab6e',
+  },
+  'koh-chang-nov-5-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4a0121a48a3872d2a46f',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c4a09906a8b62055dab6f',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4a1221a48a3872d2a470',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4a2a21a48a3872d2a471',
+  },
+  'koh-chang-dec-9-2027': {
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4a3321a48a3872d2a472',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c4a43906a8b62055dab70',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4a4b21a48a3872d2a473',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4a5b21a48a3872d2a474',
+  },
+} as const;
+
 describe('2027 FastPayDirect config', () => {
-  it('preserves the live January and February URLs and leaves 28 slots empty', () => {
+  it('preserves the live January and February URLs and wires the seven later departures', () => {
     expect(DEPARTURE_PAYMENT_LINKS['jan-14-2027']).toEqual({
       full: JANUARY_FULL_LINK,
       deposit: null,
@@ -131,21 +175,46 @@ describe('2027 FastPayDirect config', () => {
     expect(FEBRUARY_FULL_LINK).toBe(
       'https://link.fastpaydirect.com/payment-link/6aed7fe318be8d04a49bdae4'
     );
+    expect(FEBRUARY_DEPOSIT_LINK).toBe(
+      'https://link.fastpaydirect.com/payment-link/6aed807ae72ac5e6bc5e8144'
+    );
+    expect(FEBRUARY_PRIVATE_ROOM_LINK).toBe(
+      'https://link.fastpaydirect.com/payment-link/6aed80dee72ac5e6bc5e8146'
+    );
+    expect(primaryCheckout('jan-14-2027')).toEqual({ href: JANUARY_FULL_LINK, external: true });
+    expect(primaryCheckout('feb-18-2027')).toEqual({ href: FEBRUARY_DEPOSIT_LINK, external: true });
 
+    const seen = new Set<string>([
+      JANUARY_FULL_LINK,
+      JANUARY_PHUKET_EXTENSION_LINK,
+      FEBRUARY_FULL_LINK,
+      FEBRUARY_DEPOSIT_LINK,
+      FEBRUARY_PRIVATE_ROOM_LINK,
+    ]);
     const newSlugs = publicDepartures.slice(2).map((departure) => departure.slug);
-    let empty = 0;
-    for (const slug of newSlugs) {
-      const links = DEPARTURE_PAYMENT_LINKS[slug];
+    const laterSlugs = Object.keys(LATER_FLAGSHIP_LINKS) as (keyof typeof LATER_FLAGSHIP_LINKS)[];
+    expect(newSlugs).toEqual(laterSlugs);
+
+    let wired = 0;
+    for (const slug of laterSlugs) {
+      const expected = LATER_FLAGSHIP_LINKS[slug];
+      expect(DEPARTURE_PAYMENT_LINKS[slug]).toEqual(expected);
       for (const key of ['full', 'deposit', 'balance', 'privateRoom'] as const) {
-        expect(links[key]).toBeNull();
-        empty += 1;
+        const url = expected[key];
+        expect(url.startsWith('https://link.fastpaydirect.com/payment-link/')).toBe(true);
+        expect(seen.has(url)).toBe(false);
+        seen.add(url);
+        wired += 1;
       }
-      expect(primaryCheckout(slug)).toEqual({
-        href: reservePathForTrip(slug),
-        external: false,
-      });
+      expect(primaryCheckout(slug)).toEqual({ href: expected.deposit, external: true });
     }
-    expect(empty).toBe(28);
+    expect(wired).toBe(28);
+    expect(seen.size).toBe(33);
+    expect('dubai' in DEPARTURE_PAYMENT_LINKS).toBe(false);
+    expect('philippines' in DEPARTURE_PAYMENT_LINKS).toBe(false);
+
+    const source = fs.readFileSync(path.join(process.cwd(), 'lib/trips/payment-links.ts'), 'utf8');
+    expect(source).not.toMatch(/[\u2013\u2014]/);
   });
 
   it('redirects the stale March and April interest URLs', () => {

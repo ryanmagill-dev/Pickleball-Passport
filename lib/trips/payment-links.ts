@@ -2,16 +2,17 @@
  * FastPayDirect checkout URLs for every 2027 departure.
  *
  * GHL location: DVpfoBqw6vvZcObkIsdz (Dubai Stripe).
- * The 14 new products and 28 prices already exist in that location.
- * Paste the 28 FastPayDirect URLs into the null slots below, one edit.
- * Until a URL is set, Reserve goes to /reserve?trip=<slug>.
- *
- * Do not change the January or February URL strings. Those checkouts are live.
+ * January and February URL strings are live. Do not change them.
+ * The seven later departures use live Pay in Full, 25% Deposit, and Private Room links.
+ * Remaining Balance is the GHL follow-up link, stored on `balance`.
+ * Dubai is waitlist only. Philippines is private, by request. Neither has a payment link.
+ * A null URL still sends Reserve to /reserve?trip=<slug>.
  */
 
 export type FastPayLinks = {
   full: string | null;
   deposit: string | null;
+  /** GHL follow-up remaining-balance link. Not the primary checkout. */
   balance: string | null;
   privateRoom: string | null;
   /** January only. Live Phuket extension checkout, not a private-room link. */
@@ -55,10 +56,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd98a5a049c4a03055f17
   // private room price 6b0bd9bbb6793528b23e0833
   'vietnam-mar-18-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4671906a8b62055dab60',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c46ba906a8b62055dab61',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4747906a8b62055dab63',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4752906a8b62055dab64',
   },
 
   // Apr 12 to 20, Bangkok + Koh Chang
@@ -69,10 +70,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd9906df0c1d4269ddda5
   // private room price 6b0bd9c1b6793528b23e09be
   'koh-chang-apr-12-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c47af21a48a3872d2a460',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c47c021a48a3872d2a461',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c47cb906a8b62055dab66',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c47de21a48a3872d2a463',
   },
 
   // May 6 to 14, Bangkok + Chiang Mai
@@ -83,10 +84,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd9936df0c1d4269dde85
   // private room price 6b0bd9c810ff7e533daf98bd
   'chiang-mai-may-6-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c47e821a48a3872d2a464',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c47fc21a48a3872d2a465',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4806906a8b62055dab68',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c481821a48a3872d2a466',
   },
 
   // Aug 19 to 27, Bangkok + Hua Hin
@@ -97,10 +98,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd99910ff7e533daf88ba
   // private room price 6b0bd9cebfe3475417822163
   'hua-hin-aug-19-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c492721a48a3872d2a469',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c49ac906a8b62055dab6b',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c49ba21a48a3872d2a46c',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c49cb21a48a3872d2a46d',
   },
 
   // Sep 16 to 24, Bangkok + Chiang Mai
@@ -111,10 +112,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd99cb6793528b23dfdb0
   // private room price 6b0bd9d410ff7e533daf9cae
   'chiang-mai-sep-16-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c49d321a48a3872d2a46e',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c49e2906a8b62055dab6c',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c49ea906a8b62055dab6d',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c49f2906a8b62055dab6e',
   },
 
   // Nov 5 to 13, Bangkok + Koh Chang
@@ -125,10 +126,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd9a1b6793528b23dfe9b
   // private room price 6b0bd9db6df0c1d4269df4db
   'koh-chang-nov-5-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4a0121a48a3872d2a46f',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c4a09906a8b62055dab6f',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4a1221a48a3872d2a470',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4a2a21a48a3872d2a471',
   },
 
   // Dec 9 to 17, Bangkok + Koh Chang
@@ -139,10 +140,10 @@ export const DEPARTURE_PAYMENT_LINKS = {
   // private room product 6b0bd9a5bfe3475417821248
   // private room price 6b0bd9e110ff7e533daf9fd0
   'koh-chang-dec-9-2027': {
-    full: null,
-    deposit: null,
-    balance: null,
-    privateRoom: null,
+    full: 'https://link.fastpaydirect.com/payment-link/6b0c4a3321a48a3872d2a472',
+    deposit: 'https://link.fastpaydirect.com/payment-link/6b0c4a43906a8b62055dab70',
+    balance: 'https://link.fastpaydirect.com/payment-link/6b0c4a4b21a48a3872d2a473',
+    privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c4a5b21a48a3872d2a474',
   },
 } as const satisfies Record<string, FastPayLinks>;
 
