@@ -11,8 +11,6 @@ import {
   MapPin,
   Sparkles,
   Sun,
-  Palmtree,
-  Waves,
   Star,
   Mail,
   Linkedin,
@@ -24,28 +22,24 @@ const differentiators = [
     title: 'Multi-City Itineraries',
     description:
       'Every experience spans multiple cities, each with its own personality, courts, cuisine, and culture.',
-    color: 'from-[#7587A5] to-[#1D2D44]',
   },
   {
     icon: Star,
     title: 'Handpicked, Not Franchised',
     description:
       'No chains, no corporate lobbies. Locally owned boutique properties that reflect the character of each destination.',
-    color: 'from-[#B08D55] to-[#CFB78D]',
   },
   {
     icon: Heart,
     title: 'Play + Culture + Wellness',
     description:
       'Temple tours, cooking classes, elephant sanctuaries, street food, Michelin dinners, onsen recovery, speedboat adventures.',
-    color: 'from-[#E07A5F] to-[#B08D55]',
   },
   {
     icon: MapPin,
     title: 'Based in Thailand',
     description:
       'Our team lives on the ground in Bangkok. We walk the streets, eat at the restaurants, and play at the courts we recommend.',
-    color: 'from-[#2D5A3D] to-[#7587A5]',
   },
 ];
 
@@ -182,70 +176,67 @@ export default function AboutPage() {
       </section>
 
       {/* What Sets Us Apart */}
-      <section className="py-16 sm:py-24 bg-gradient-to-br from-[#F5E6D3] to-[#FDF8F3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1D2D44] mb-4">
-              What Sets Us Apart
+      <section className="border-t border-[#B08D55]/15 bg-white py-16 sm:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 max-w-2xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#B08D55]">The difference</p>
+            <h2 className="mb-4 font-serif text-3xl font-bold text-[#1D2D44] sm:text-4xl">
+              What sets us apart
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-[#B08D55] to-[#CFB78D] mx-auto mb-6 rounded-full" />
-            <p className="text-lg text-[#1D2D44]/70 max-w-2xl mx-auto">
+            <p className="text-lg text-[#1D2D44]/70">
               We do things differently, and that&apos;s the point.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {differentiators.map((item, idx) => (
-              <div key={idx} className="text-center group">
-                <div className="relative inline-block mb-6">
-                  <div
-                    className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto shadow-lg group-hover:scale-110 transition-transform`}
-                  >
-                    <item.icon className="h-10 w-10 text-white" />
-                  </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {differentiators.map((item) => (
+              <article
+                key={item.title}
+                className="flex h-full gap-4 rounded-2xl border border-[#B08D55]/15 bg-[#FDF8F3] p-5 sm:p-6"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#B08D55]/10">
+                  <item.icon className="h-5 w-5 text-[#B08D55]" />
                 </div>
-                <h3 className="text-xl font-serif font-bold text-[#1D2D44] mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-[#1D2D44]/70 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-[#1D2D44]">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#1D2D44]/70">{item.description}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 sm:py-24 bg-gradient-to-br from-[#F5E6D3] to-[#FDF8F3]">
+      <section className="bg-[#1D2D44] py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Globe className="w-12 h-12 text-[#B08D55] mx-auto mb-6" />
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1D2D44] mb-4">
+          <Globe className="mx-auto mb-6 h-10 w-10 text-[#CFB78D]" />
+          <h2 className="mb-4 font-serif text-3xl font-bold text-white sm:text-4xl">
             Ready to Play the World?
           </h2>
-          <p className="text-xl text-[#1D2D44]/70 mb-10 max-w-2xl mx-auto">
+          <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-white/75">
             Our next trip is Bangkok and Chiang Mai, January 14 to 22, 2027. Nine days, four coached sessions, five-star hotels, and the two of us on the ground with you. {JAN_SPOTS_LEFT} of 16 spots left.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={JAN_URL}>
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-[#B08D55] to-[#CFB78D] hover:from-[#8D7144] hover:to-[#B08D55] text-[#1D2D44] font-bold px-10 py-7 text-lg rounded-xl shadow-lg shadow-[#B08D55]/30 hover:shadow-xl"
-              >
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <Button
+              size="lg"
+              asChild
+              className="rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] px-8 py-6 text-base font-bold text-[#1D2D44] shadow-lg shadow-[#B08D55]/30 hover:from-[#8D7144] hover:to-[#B08D55]"
+            >
+              <Link href={JAN_URL}>
                 <Sparkles className="mr-2 h-5 w-5" />
                 See the January Trip
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-[#1D2D44] text-[#1D2D44] hover:bg-[#1D2D44] hover:text-white font-semibold px-10 py-7 text-lg rounded-xl"
-              >
-                Contact Us
-              </Button>
-            </Link>
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              asChild
+              className="rounded-xl border-white/40 bg-transparent px-8 py-6 text-base font-semibold text-white hover:bg-white/10 hover:text-white"
+            >
+              <Link href="/contact">Contact Us</Link>
+            </Button>
           </div>
         </div>
       </section>

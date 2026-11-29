@@ -50,6 +50,15 @@ describe('2027 public catalog', () => {
     expect(text).not.toContain('licensed dmc');
   });
 
+  it('features January, February, March in Vietnam, and April on Koh Chang', () => {
+    expect(publicDepartures.filter((departure) => departure.featured).map((departure) => departure.slug)).toEqual([
+      'jan-14-2027',
+      'feb-18-2027',
+      'vietnam-mar-18-2027',
+      'koh-chang-apr-12-2027',
+    ]);
+  });
+
   it('keeps January and February prices and does not lock Vietnam or Koh Chang hotels', () => {
     const january = publicDepartures[0];
     const february = publicDepartures[1];

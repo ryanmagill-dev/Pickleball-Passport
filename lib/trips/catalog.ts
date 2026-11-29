@@ -1,5 +1,6 @@
 /**
- * Public 2027 trip catalog. January and February stay featured.
+ * Public 2027 trip catalog.
+ * January, February, March (Vietnam), and April (Koh Chang) stay featured.
  * Four-day shorts stay off this list. Dubai is waitlist only.
  * Philippines is private, with no partner names.
  */
@@ -146,6 +147,7 @@ function kohChangFlagship(input: {
   shortDate: string;
   longDate: string;
   season: string;
+  featured?: boolean;
 }): PublicDeparture {
   return {
     slug: input.slug,
@@ -163,7 +165,7 @@ function kohChangFlagship(input: {
     balanceUsd: 5250,
     privateRoomUsd: 1200,
     paidInFull: false,
-    featured: false,
+    featured: input.featured ?? false,
     summary: `${input.longDate} starts with two nights in Bangkok, then six nights on Koh Chang. ${input.season} Koh Chang is a quieter Thai island, ranked #1 for beaches in National Geographic Travel's Southeast Asia island guide.`,
     rhythm:
       'Two nights of Bangkok, then a longer island stretch. Play and beach days alternate so the group is not on court every morning. All levels welcome.',
@@ -274,7 +276,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     balanceUsd: 5250,
     privateRoomUsd: 1200,
     paidInFull: false,
-    featured: false,
+    featured: true,
     summary:
       'March 18 to 26, 2027 is 3 nights in Hanoi and 5 nights in Da Nang, with a Hoi An day trip. There is no Ha Long overnight. Court days and culture or wellness days alternate. Co-founders Jaron Shoptaugh and Ryan Magill plan the week.',
     rhythm:
@@ -304,6 +306,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     shortDate: 'Apr 12 to 20, 2027',
     longDate: 'April 12 to 20, 2027',
     season: 'April on the island is quieter than the usual beach circuit.',
+    featured: true,
   }),
   chiangMaiFlagship({
     slug: 'chiang-mai-may-6-2027',

@@ -1,5 +1,6 @@
 import { HeroSection } from '@/components/marketing/hero-section';
 import { NextDepartureBand } from '@/components/marketing/january/next-departure-band';
+import { FeaturedTrips } from '@/components/marketing/featured-trips';
 import { BrandPillars } from '@/components/marketing/brand-pillars';
 import { WhyThailand } from '@/components/marketing/why-thailand';
 import { SafetySection } from '@/components/marketing/safety-section';
@@ -30,6 +31,7 @@ export default function Home() {
     <>
       <HeroSection />
       <NextDepartureBand />
+      <FeaturedTrips />
       <BrandPillars />
       <UpcomingEvents events={homeEvents} />
       <WhyThailand />
