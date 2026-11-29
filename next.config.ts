@@ -85,6 +85,10 @@ const cspDirectives = {
     'https://images.unsplash.com', // Destination photography
     ...GA_COLLECT_HOSTS,
   ],
+  // <video> uses media-src. Without it, browsers fall back to default-src
+  // ('self'), which already allows the founder intro in /public/videos.
+  // Set it explicitly so a later default-src change cannot block playback.
+  'media-src': ["'self'", 'blob:'],
   'font-src': [
     "'self'",
     'data:',
