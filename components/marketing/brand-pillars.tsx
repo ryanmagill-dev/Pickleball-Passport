@@ -20,13 +20,13 @@ const pillars = [
 
 export function BrandPillars() {
   return (
-    <section className="bg-[#FDF8F3] py-14 border-b border-[#B08D55]/20">
+    <section className="border-b border-[#B08D55]/15 bg-white py-14 sm:py-16">
       <div className="container px-4 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {pillars.map((pillar, i) => (
             <div key={i} className="flex flex-col items-center text-center px-4">
-              <div className="w-14 h-14 rounded-full bg-[#B08D55]/10 flex items-center justify-center mb-4">
-                <pillar.icon className="w-7 h-7 text-[#B08D55]" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#B08D55]/10">
+                <pillar.icon className="h-6 w-6 text-[#B08D55]" />
               </div>
               <h3 className="text-lg font-serif font-bold text-[#1D2D44] mb-2">{pillar.title}</h3>
               <p className="text-sm text-[#1D2D44]/70 leading-relaxed">{pillar.description}</p>

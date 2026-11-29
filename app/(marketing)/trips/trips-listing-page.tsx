@@ -1,48 +1,40 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { DestinationCatalog } from '@/components/trips/destination-catalog';
 import { JanTripCtas } from '@/components/marketing/january/jan-trip-ctas';
 import { NextDeparturePill } from '@/components/marketing/january/next-departure-pill';
+import { TripPills } from '@/components/marketing/trip-pills';
 import { BackgroundVideo } from '@/components/marketing/background-video';
 import { JAN_PRICE, JAN_SPOTS_LEFT, JAN_TOTAL_SPOTS, JAN_URL } from '@/components/marketing/january/jan-trip';
+import { publicDepartures, type PublicDeparture } from '@/lib/trips/catalog';
 
-/* ─────────────────────── UPCOMING DEPARTURES ─────────────────────── */
+const companionDepartures = publicDepartures.filter(
+  (departure) => departure.featured && departure.slug !== 'jan-14-2027',
+);
 
-const upcomingDepartures = [
-  {
-    id: 'february',
-    label: 'February',
-    dates: 'Feb 18 to 26, 2027',
-    route: 'Bangkok + Hua Hin',
-    price: '$7,000',
-    href: '/trips/bangkok-hua-hin/february-18-2027',
-    video: '/hua-hin-cave.mp4',
-    poster: '/images/posters/hua-hin-cave-poster.jpg',
-  },
-];
+function DeparturePill({ departure }: { departure: PublicDeparture }) {
+  const video = departure.media.kind === 'video' ? departure.media : null;
+  const image = departure.media.kind === 'image' ? departure.media : null;
 
-function DeparturePill({
-  label, dates, route, price, href, video, poster,
-}: {
-  label: string; dates: string; route: string; price: string; href: string;
-  video: string | null; poster: string | null;
-}) {
   return (
     <div className="group relative block min-h-[220px] overflow-hidden rounded-2xl shadow-lg shadow-[#1D2D44]/10 sm:min-h-[260px]">
-      {video && poster ? (
-        <BackgroundVideo src={video} poster={poster} playControlClassName="top-3 left-3" />
+      {video ? (
+        <BackgroundVideo src={video.src} poster={video.poster} playControlClassName="top-3 left-3" />
+      ) : image ? (
+        <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 33vw" />
       ) : (
         <div className="absolute inset-0 bg-[#0F1A2A]" />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10 transition-all group-hover:from-black/90" />
-      <Link href={href} className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-5 sm:min-h-[260px] sm:p-6">
-        <p className="text-xs font-bold tracking-widest uppercase text-[#B08D55] mb-1">{route}</p>
-        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-1">{label}</h3>
-        <p className="text-white/60 text-xs mb-3">{dates}</p>
+      <Link href={departure.path} className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-5 sm:min-h-[260px] sm:p-6">
+        <p className="text-xs font-bold tracking-widest uppercase text-[#B08D55] mb-1">{departure.route}</p>
+        <h3 className="font-serif text-2xl font-bold text-white mb-1">{departure.label}</h3>
+        <p className="text-white/60 text-xs mb-3">{departure.shortDate}</p>
         <div className="flex items-center justify-between gap-3">
-          <span className="font-bold text-lg text-white">{price}</span>
+          <span className="font-bold text-lg text-white">{departure.priceLabel.replace(' pp', '')}</span>
           <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-[#1D2D44] font-bold text-xs group-hover:gap-2 transition-all">
             Details <ArrowRight className="w-3.5 h-3.5" />
           </span>
@@ -104,12 +96,16 @@ export function TripsListingPage() {
       <section className="py-14 sm:py-20 bg-[#FDF8F3]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#B08D55]">2027 departures</p>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1D2D44] mb-1">
-              The January Trip
+              Pick a date
             </h2>
             <p className="text-[#1D2D44]/50 text-sm">
-              9 days, 8 nights. Coached pickleball, five-star accommodation, a group worth traveling with.
+              Nine public departures. January is next. March is Vietnam. April is Koh Chang.
             </p>
+            <div className="mt-5">
+              <TripPills active="all" />
+            </div>
           </div>
 
           <div className="group relative block min-h-[420px] overflow-hidden rounded-3xl shadow-xl shadow-[#1D2D44]/10 sm:min-h-[500px]">
@@ -140,9 +136,10 @@ export function TripsListingPage() {
           </div>
           <JanTripCtas />
 
-          {/* Smaller upcoming departure pills */}
-          <div className="grid grid-cols-1 sm:max-w-md gap-4 mt-6">
-            {upcomingDepartures.map((dep) => <DeparturePill key={dep.id} {...dep} />)}
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {companionDepartures.map((departure) => (
+              <DeparturePill key={departure.slug} departure={departure} />
+            ))}
           </div>
 
           {/* What's next */}
