@@ -211,7 +211,64 @@ describe('visitor copy', () => {
     expect(TRIP_HELPER_INSTRUCTIONS).toContain('All levels welcome');
     expect(TRIP_HELPER_INSTRUCTIONS).toContain('Bluport in Hua Hin is outdoor');
     expect(TRIP_HELPER_INSTRUCTIONS).toContain('Featured Bangkok Coaching and Venue Partners');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('10 to 12 hours');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('$1,200');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('$5,250');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('Jaron Shoptaugh');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('Ryan Magill');
+    for (const date of [
+      'January 14 to 22, 2027',
+      'February 18 to 26, 2027',
+      'March 18 to 26, 2027',
+      'April 12 to 20, 2027',
+      'May 6 to 14, 2027',
+      'August 19 to 27, 2027',
+      'September 16 to 24, 2027',
+      'November 5 to 13, 2027',
+      'December 9 to 17, 2027',
+    ]) {
+      expect(TRIP_HELPER_INSTRUCTIONS).toContain(date);
+      expect(TRIP_HELPER_FACTS).toContain(date);
+    }
     expect(TRIP_HELPER_FACTS).toContain('All levels welcome');
+    expect(TRIP_HELPER_FACTS.toLowerCase()).not.toContain('pickleball getaways');
+  });
+});
+
+describe('2027 adventure and price screening', () => {
+  it('keeps a Vietnam adventure answer that uses the published price', async () => {
+    const result = await answerTripQuestion({
+      question: 'What are the main adventures on the March trip?',
+      model: 'reflection/beam-free',
+      generate: async () => ({
+        text: 'March 18 to 26, 2027 in Vietnam alternates pickleball with Hanoi, a Hoi An day trip, and Da Nang. There is no Ha Long overnight. The trip is $7,000 per person, with a $1,750 deposit and a $1,200 private room.',
+      }),
+      wait: async () => {},
+    });
+    expect(result.source).toBe('ai');
+    expect(result.answer).toContain('Hoi An');
+    expect(result.answer).toContain('$7,000');
+    expect(result.answer).toContain('$1,200');
+  });
+
+  it('rejects a March Phuket sales pitch and a made-up Dubai price', async () => {
+    const phuket = await answerTripQuestion({
+      question: 'Is March still Phuket?',
+      model: 'reflection/beam-free',
+      generate: async () => ({ text: 'Book the March Phuket trip for $7,000. /reserve' }),
+      wait: async () => {},
+    });
+    expect(phuket.source).toBe('fallback');
+    expect(phuket.answer.toLowerCase()).not.toContain('book the march phuket');
+
+    const dubai = await answerTripQuestion({
+      question: 'How much is Dubai?',
+      model: 'reflection/beam-free',
+      generate: async () => ({ text: 'Dubai is $7,000 per person. /reserve' }),
+      wait: async () => {},
+    });
+    expect(dubai.source).toBe('fallback');
+    expect(dubai.answer.toLowerCase()).toContain('no price');
   });
 });
 

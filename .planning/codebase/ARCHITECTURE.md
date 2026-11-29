@@ -323,3 +323,12 @@
 ---
 
 *Architecture analysis: 2026-01-25*
+
+## 2027 public trip catalog
+
+The live marketing calendar is data, not a set of one-off pages.
+
+- `lib/trips/catalog.ts` lists the nine public 2027 departures, plus Dubai (coming soon, no price) and Philippines (private, by request). January and February stay featured. Four-day shorts are not in this list.
+- `lib/trips/payment-links.ts` is the only place FastPayDirect URLs live. January and February keep their current checkouts. The seven new departures have null `full`, `deposit`, `balance`, and `privateRoom` slots, with the GHL product and price IDs in comments. A null URL sends Reserve to `/reserve?trip=<slug>`.
+- `/trips` renders the destination cards from the catalog. `/trips/calendar` lists the nine departures. New departure pages use `components/trips/flagship-trip-page.tsx`. Stale `/trips/bangkok-phuket/march-18-2027` and `/trips/bangkok-pattaya/songkran-april-2027` redirect to the March Vietnam and April Koh Chang pages.
+- The free-tier trip helper (`lib/trip-helper/`, `lib/trips/facts.ts`) reads the same catalog for prices and adventures. It stays on `reflection/beam-free` or `nvidia/nemotron-3.5-lightning-free`.

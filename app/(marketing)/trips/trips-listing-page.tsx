@@ -2,28 +2,11 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { ComingSoonCard } from '@/components/trips/coming-soon-card';
+import { DestinationCatalog } from '@/components/trips/destination-catalog';
 import { JanTripCtas } from '@/components/marketing/january/jan-trip-ctas';
 import { NextDeparturePill } from '@/components/marketing/january/next-departure-pill';
 import { BackgroundVideo } from '@/components/marketing/background-video';
 import { JAN_PRICE, JAN_SPOTS_LEFT, JAN_TOTAL_SPOTS, JAN_URL } from '@/components/marketing/january/jan-trip';
-
-/* ─────────────────────── COMING SOON ─────────────────────── */
-
-const comingSoonDestinations = [
-  {
-    destination: 'VIETNAM',
-    imageUrl: 'https://images.unsplash.com/photo-1528127269322-539801943592?w=800&q=80',
-  },
-  {
-    destination: 'DUBAI',
-    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
-  },
-  {
-    destination: 'PHILIPPINES',
-    imageUrl: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800&q=80',
-  },
-];
 
 /* ─────────────────────── UPCOMING DEPARTURES ─────────────────────── */
 
@@ -165,7 +148,7 @@ export function TripsListingPage() {
           {/* What's next */}
           <div className="mt-8 bg-white rounded-2xl border border-[#B08D55]/10 p-6 max-w-3xl">
             <p className="text-[#1D2D44]/60 text-sm leading-relaxed">
-              Trips you can book now: Bangkok and Chiang Mai, January 14 to 22, 2027, and Bangkok and Hua Hin, February 18 to 26, 2027.
+              Nine public 2027 departures are open. January 14 to 22 is $5,500 per person, paid in full. The other dates are $7,000 per person, with a 25% deposit.
             </p>
             <Link
               href="/trips/calendar"
@@ -177,29 +160,7 @@ export function TripsListingPage() {
         </div>
       </section>
 
-      {/* ── Coming Soon Destinations ── */}
-      <section className="py-12 sm:py-20 bg-[#FDF8F3] border-t border-[#B08D55]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#1D2D44] mb-3">
-              Coming Soon
-            </h2>
-            <p className="text-[#1D2D44]/60 text-base max-w-2xl mx-auto">
-              New destinations launching based on demand. Sign up to be notified when booking opens.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {comingSoonDestinations.map((dest) => (
-              <ComingSoonCard
-                key={dest.destination}
-                destination={dest.destination}
-                imageUrl={dest.imageUrl}
-                onNotifyClick={() => { window.location.href = '/notify'; }}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <DestinationCatalog />
 
       {/* ── Bottom CTA ── */}
       <section className="py-12 sm:py-16 bg-white border-t border-[#B08D55]/10">

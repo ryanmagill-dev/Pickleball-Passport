@@ -234,12 +234,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/trips/bangkok-phuket',
-        destination: '/trips/bangkok-phuket/march-18-2027',
+        destination: '/trips/vietnam/march-18-2027',
+        permanent: true,
+      },
+      {
+        source: '/trips/bangkok-phuket/march-18-2027',
+        destination: '/trips/vietnam/march-18-2027',
         permanent: true,
       },
       {
         source: '/trips/bangkok-pattaya',
-        destination: '/trips/bangkok-pattaya/songkran-april-2027',
+        destination: '/trips/bangkok-koh-chang/april-12-2027',
+        permanent: true,
+      },
+      {
+        source: '/trips/bangkok-pattaya/songkran-april-2027',
+        destination: '/trips/bangkok-koh-chang/april-12-2027',
         permanent: true,
       },
       {

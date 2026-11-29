@@ -42,7 +42,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/page.tsx',
     title: 'Upcoming Pickleball Trips | The Pickleball Passport',
     description:
-      'Nine-day pickleball trips you can book now. Bangkok and Chiang Mai, January 14 to 22, 2027, $5,500. Bangkok and Hua Hin, February 18 to 26, $7,000.',
+      'Nine public 2027 pickleball trips are open, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam. Dubai is coming soon.',
     canonical: 'https://www.thepickleballpassport.org/trips',
     image: 'trips',
   },
@@ -51,7 +51,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/calendar/layout.tsx',
     title: '2027 Pickleball Trip Calendar | The Pickleball Passport',
     description:
-      'Open 2027 pickleball trips: Bangkok and Chiang Mai, January 14 to 22, $5,500 per person, and Bangkok and Hua Hin, February 18 to 26, $7,000 per person.',
+      'All nine public 2027 departures, in date order. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam, from $5,500. Dubai stays on the waitlist.',
     canonical: 'https://www.thepickleballpassport.org/trips/calendar',
     image: 'trips',
   },
@@ -83,21 +83,66 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     image: 'trips',
   },
   {
-    path: '/trips/bangkok-phuket/march-18-2027',
-    source: 'app/(marketing)/trips/bangkok-phuket/march-18-2027/page.tsx',
-    title: 'Bangkok + Phuket, Mar 2027 | The Pickleball Passport',
+    path: '/trips/vietnam/march-18-2027',
+    source: 'app/(marketing)/trips/vietnam/march-18-2027/page.tsx',
+    title: 'Hanoi + Da Nang, Mar 2027 | The Pickleball Passport',
     description:
-      'March 18 to 26, 2027: Bangkok, then Bang Tao Beach and a private speedboat day in Phang Nga Bay. Coached pickleball in both cities. $7,000 per person.',
-    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-phuket/march-18-2027',
-    image: 'phuket',
+      'March 18 to 26, 2027: three nights in Hanoi, five in Da Nang, and a Hoi An day trip. Coached pickleball and culture days. $7,000 per person.',
+    canonical: 'https://www.thepickleballpassport.org/trips/vietnam/march-18-2027',
+    image: 'trips',
   },
   {
-    path: '/trips/bangkok-pattaya/songkran-april-2027',
-    source: 'app/(marketing)/trips/bangkok-pattaya/songkran-april-2027/page.tsx',
-    title: 'Songkran Pattaya Trip, Apr 2027 | The Pickleball Passport',
+    path: '/trips/bangkok-koh-chang/april-12-2027',
+    source: 'app/(marketing)/trips/bangkok-koh-chang/april-12-2027/page.tsx',
+    title: 'Koh Chang, Apr 12 to 20, 2027 | The Pickleball Passport',
     description:
-      'April 12 to 20, 2027: official Songkran in Bangkok, then coached pickleball and the Wan Lai finale in Pattaya. Nine days. $7,000 per person.',
-    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-pattaya/songkran-april-2027',
+      'April 12 to 20, 2027: two nights in Bangkok, then six on quieter Koh Chang. Six covered courts steps from the beach. All levels welcome. $7,000.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/april-12-2027',
+    image: 'trips',
+  },
+  {
+    path: '/trips/bangkok-chiang-mai/may-6-2027',
+    source: 'app/(marketing)/trips/bangkok-chiang-mai/may-6-2027/page.tsx',
+    title: 'Chiang Mai, May 6 to 14, 2027 | The Pickleball Passport',
+    description:
+      'May 6 to 14, 2027: the classic Bangkok and Chiang Mai flagship, with coached pickleball in both cities. No Phuket extension. $7,000 per person.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-chiang-mai/may-6-2027',
+    image: 'chiangMai',
+  },
+  {
+    path: '/trips/bangkok-hua-hin/august-19-2027',
+    source: 'app/(marketing)/trips/bangkok-hua-hin/august-19-2027/page.tsx',
+    title: 'Hua Hin, Aug 19 to 27, 2027 | The Pickleball Passport',
+    description:
+      'August 19 to 27, 2027: Bangkok, then coastal Hua Hin. Outdoor play at Bluport, which is not roofed. All levels welcome. Book August. $7,000.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-hua-hin/august-19-2027',
+    image: 'trips',
+  },
+  {
+    path: '/trips/bangkok-chiang-mai/september-16-2027',
+    source: 'app/(marketing)/trips/bangkok-chiang-mai/september-16-2027/page.tsx',
+    title: 'Chiang Mai, Sep 16 to 24, 2027 | The Pickleball Passport',
+    description:
+      'September 16 to 24, 2027: an autumn Bangkok and Chiang Mai flagship with coached pickleball. No Phuket extension on sale. $7,000 per person.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-chiang-mai/september-16-2027',
+    image: 'chiangMai',
+  },
+  {
+    path: '/trips/bangkok-koh-chang/november-5-2027',
+    source: 'app/(marketing)/trips/bangkok-koh-chang/november-5-2027/page.tsx',
+    title: 'Koh Chang, Nov 5 to 13, 2027 | The Pickleball Passport',
+    description:
+      'November 5 to 13, 2027: early dry season in Bangkok and on Koh Chang. Six covered courts steps from the beach. All levels welcome. $7,000 per person.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/november-5-2027',
+    image: 'trips',
+  },
+  {
+    path: '/trips/bangkok-koh-chang/december-9-2027',
+    source: 'app/(marketing)/trips/bangkok-koh-chang/december-9-2027/page.tsx',
+    title: 'Koh Chang, Dec 9 to 17, 2027 | The Pickleball Passport',
+    description:
+      'December 9 to 17, 2027: peak dry season in Bangkok and on Koh Chang. Six covered courts steps from the beach. All levels welcome. $7,000 per person.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/december-9-2027',
     image: 'trips',
   },
   {
@@ -105,7 +150,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/clinics/layout.tsx',
     title: 'Bangkok Clinic Week, Nov 2026 | The Pickleball Passport',
     description:
-      'Bangkok Clinic Week, November 2 to 5, 2026, has ended and is no longer on sale. Next pickleball trips: January 14 to 22 and February 18 to 26, 2027.',
+      'Bangkok Clinic Week, November 2 to 5, 2026, has ended. Nine public 2027 trips are now open, starting January 14. See the full departure calendar.',
     canonical: 'https://www.thepickleballpassport.org/clinics',
     image: CLINIC_IMAGE,
   },

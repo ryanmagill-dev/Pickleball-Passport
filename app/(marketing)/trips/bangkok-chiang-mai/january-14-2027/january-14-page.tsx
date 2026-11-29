@@ -8,6 +8,7 @@ import { useReserveHref } from '@/lib/hooks/use-reserve-href';
 import { JAN_SPOTS_LEFT, JAN_TOTAL_SPOTS } from '@/components/marketing/january/jan-trip';
 import { BackgroundVideo } from '@/components/marketing/background-video';
 import { TripCostHelper } from '@/components/marketing/trip-cost-helper';
+import { JANUARY_FULL_LINK, JANUARY_PHUKET_EXTENSION_LINK } from '@/lib/trips/payment-links';
 
 /* ─────────────────────── PHUKET DATA ─────────────────────── */
 
@@ -95,7 +96,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
             {/* CTAs */}
             <div className="flex flex-col gap-3 sm:flex-row">
               <a
-                href="https://link.fastpaydirect.com/payment-link/6aa938089f7ff2c808a75ad4"
+                href={JANUARY_FULL_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all sm:w-auto"
@@ -165,7 +166,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
 
           <div className="mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a
-              href="https://link.fastpaydirect.com/payment-link/6aa94055ceb12d9fc1a8cfa9"
+              href={JANUARY_PHUKET_EXTENSION_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all"
@@ -222,7 +223,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
         dates="Jan 14 to Jan 22, 2027"
         price={5500}
         hidePaymentPlan={true}
-        fullLink="https://link.fastpaydirect.com/payment-link/6aa938089f7ff2c808a75ad4"
+        fullLink={JANUARY_FULL_LINK}
         spotsLeft={JAN_SPOTS_LEFT}
         totalSpots={JAN_TOTAL_SPOTS}
         showTalkFirst

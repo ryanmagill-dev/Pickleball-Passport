@@ -6,6 +6,11 @@ import { TripDetailLayout } from '@/components/trips/trip-detail-layout';
 import { TripSectionContentHuaHinFeb } from '@/components/trips/trip-section-content-hua-hin-feb';
 import { BackgroundVideo } from '@/components/marketing/background-video';
 import { TripCostHelper } from '@/components/marketing/trip-cost-helper';
+import {
+  FEBRUARY_DEPOSIT_LINK,
+  FEBRUARY_FULL_LINK,
+  FEBRUARY_PRIVATE_ROOM_LINK,
+} from '@/lib/trips/payment-links';
 
 /* ─────────────────────── COMPONENT ─────────────────────── */
 
@@ -62,7 +67,7 @@ export function February18Page({ showTripHelper = false }: { showTripHelper?: bo
 
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="https://link.fastpaydirect.com/payment-link/6aed807ae72ac5e6bc5e8144"
+                href={FEBRUARY_DEPOSIT_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all"
@@ -71,7 +76,7 @@ export function February18Page({ showTripHelper = false }: { showTripHelper?: bo
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="https://link.fastpaydirect.com/payment-link/6aed7fe318be8d04a49bdae4"
+                href={FEBRUARY_FULL_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/40 text-white font-bold text-sm hover:bg-white/10 transition-all"
@@ -105,10 +110,10 @@ export function February18Page({ showTripHelper = false }: { showTripHelper?: bo
         dates="Feb 18 to Feb 26, 2027"
         price={7000}
         depositAmount={1750}
-        depositLink="https://link.fastpaydirect.com/payment-link/6aed807ae72ac5e6bc5e8144"
-        fullLink="https://link.fastpaydirect.com/payment-link/6aed7fe318be8d04a49bdae4"
+        depositLink={FEBRUARY_DEPOSIT_LINK}
+        fullLink={FEBRUARY_FULL_LINK}
         privateRoomPrice={900}
-        privateRoomLink="https://link.fastpaydirect.com/payment-link/6aed80dee72ac5e6bc5e8146"
+        privateRoomLink={FEBRUARY_PRIVATE_ROOM_LINK}
         spotsLeft={16}
         totalSpots={16}
         ContentComponent={TripSectionContentHuaHinFeb}

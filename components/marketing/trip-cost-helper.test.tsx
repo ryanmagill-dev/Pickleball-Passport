@@ -19,7 +19,7 @@ describe('TripCostHelper', () => {
     const view = render(<TripCostHelper pagePath="/thailand-pickleball-calculator" />);
     expect(view.getByText(/calculator on this page stays available/i)).toBeTruthy();
 
-    fireEvent.change(view.getByLabelText('Ask what a trip costs'), {
+    fireEvent.change(view.getByLabelText('Ask about a trip'), {
       target: { value: 'What does the January trip actually cost?' },
     });
     fireEvent.click(view.getByRole('button', { name: 'Ask' }));
@@ -52,7 +52,7 @@ describe('TripCostHelper', () => {
     const view = render(
       <TripCostHelper variant="compact" pagePath="/trips/bangkok-chiang-mai/january-14-2027" />
     );
-    fireEvent.change(view.getByLabelText('Ask what this trip costs'), {
+    fireEvent.change(view.getByLabelText('Ask about this trip'), {
       target: { value: 'Cost?' },
     });
     fireEvent.click(view.getByRole('button', { name: 'Ask' }));

@@ -470,7 +470,7 @@ export default function BestTimeToVisitThailandPickleballPage() {
             Join Us in Thailand During Peak Pickleball Season
           </h2>
           <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Clinic Week in November 2026 has ended. The trips open now are January 14 to 22, 2027 in Bangkok and Chiang Mai ($5,500 per person) and February 18 to 26, 2027 in Bangkok and Hua Hin ($7,000 per person).
+            Clinic Week in November 2026 has ended. Nine public 2027 trips are open, from $5,500. January 14 to 22 is Bangkok and Chiang Mai. The calendar also lists Hua Hin, Koh Chang, and Vietnam.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">

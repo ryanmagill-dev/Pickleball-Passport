@@ -3,7 +3,7 @@
  * Em dashes and en dashes are rewritten to " - " before the check.
  */
 
-const ALLOWED_DOLLARS = new Set([1, 450, 900, 1750, 2088, 5500, 7000]);
+const ALLOWED_DOLLARS = new Set([1, 450, 900, 1200, 1750, 2088, 5250, 5500, 7000]);
 const ALLOWED_YEARS = new Set([2025, 2026, 2027, 2028]);
 
 const BANNED_PHRASES = [
@@ -64,6 +64,31 @@ function misstatesKnownTrip(text: string): boolean {
     /\b(book|for sale|available now|\$)\b/.test(lower) &&
     !/(ended|not for sale|no longer|not available|is over|has ended)/.test(lower);
   if (offersClinicWeek) return true;
+
+  const mentionsNewFlagship =
+    /vietnam|hanoi|da nang|koh chang|march 18|april 12|may 6|august 19|september 16|november 5|december 9/.test(
+      lower
+    );
+  if (mentionsNewFlagship && has5500 && !has7000) return true;
+  if (/\bphilippines\b/.test(lower) && /\$\s*\d/.test(text)) return true;
+  if (/\bdubai\b/.test(lower) && /\$\s*\d/.test(text) && !/no price|coming soon|waitlist/.test(lower)) {
+    return true;
+  }
+  if (
+    /phuket/.test(lower) &&
+    /march/.test(lower) &&
+    !/extension|not|no longer/.test(lower)
+  ) {
+    return true;
+  }
+  if (/songkran/.test(lower) && /pattaya/.test(lower) && !/not|no longer|replaced/.test(lower)) return true;
+  if (
+    /(4-day|four-day|four day|sriracha)/.test(lower) &&
+    /(book|for sale|available|\$)/.test(lower) &&
+    !/(not on|not for sale|do not|not public|are not|is not)/.test(lower)
+  ) {
+    return true;
+  }
 
   return false;
 }

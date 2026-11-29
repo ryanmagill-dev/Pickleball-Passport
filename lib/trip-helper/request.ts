@@ -1,14 +1,12 @@
+import { publicDepartures } from '@/lib/trips/catalog';
 import {
-  FEBRUARY_TRIP_PATH,
-  JANUARY_TRIP_PATH,
   TRIP_CALCULATOR_PATH,
   TRIP_HELPER_MAX_QUESTION_LENGTH,
 } from '@/lib/trip-helper/public-copy';
 
 const ALLOWED_PAGE_PATHS = new Set<string>([
   TRIP_CALCULATOR_PATH,
-  JANUARY_TRIP_PATH,
-  FEBRUARY_TRIP_PATH,
+  ...publicDepartures.map((departure) => departure.path),
 ]);
 
 export type ParsedTripHelperRequest =
@@ -22,7 +20,7 @@ export function parseTripHelperRequest(body: unknown): ParsedTripHelperRequest {
 
   const questionRaw = (body as { question?: unknown }).question;
   if (typeof questionRaw !== 'string' || questionRaw.trim().length === 0) {
-    return { ok: false, error: 'Enter a question about trip cost.' };
+    return { ok: false, error: 'Enter a question about a trip.' };
   }
 
   const question = questionRaw.trim();
