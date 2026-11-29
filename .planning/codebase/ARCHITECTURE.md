@@ -180,6 +180,7 @@
   - Expire unclaimed gifts
   - Process referral completion bonuses
   - Send WhatsApp milestones
+  - Post the daily Slack site digest
 
 **Admin Pages:**
 - Location: `app/(dashboard)/admin/`
@@ -249,6 +250,7 @@
 | Post-trip emails | Daily 6 AM UTC | `/api/cron/send-post-trip-emails` |
 | Pre-trip emails | Daily 7 AM UTC | `/api/cron/send-pre-trip-emails` |
 | WhatsApp milestones | Daily 8 AM UTC | `/api/cron/whatsapp-milestones` |
+| Site digest (Slack) | Daily 1 AM UTC (8:00 AM Bangkok) | `/api/cron/site-digest` |
 | Payment reminders | Daily 9 AM UTC | `/api/cron/send-payment-reminders` |
 | Charge installments | Daily 10 AM UTC | `/api/cron/charge-installments` |
 | Referral bonuses | Daily 11 AM UTC | `/api/cron/referral-completion-bonus` |
@@ -274,6 +276,8 @@
 - `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL`, `SENDGRID_WEBHOOK_VERIFICATION_KEY` — SendGrid email
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — Rate limiting
 - `CRON_SECRET` — Vercel cron job authentication
+- `SLACK_DIGEST_WEBHOOK_URL`: Slack incoming webhook for the daily site digest. The cron posts nothing until this is set.
+- `VERCEL_TOKEN`: optional read-only token so the digest can include traffic and the latest production deployment.
 - `WHATSAPP_WEBHOOK_VERIFY_TOKEN` — WhatsApp Business API
 
 ## Cross-Cutting Concerns
