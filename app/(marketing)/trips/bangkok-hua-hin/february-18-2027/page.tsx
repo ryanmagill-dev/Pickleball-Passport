@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { February18Page } from './february-18-page';
 import { metadataFor } from '@/lib/seo/indexable-pages';
+import { isTripHelperEnabled } from '@/lib/trip-helper/enabled';
 
 export const metadata: Metadata = {
   ...metadataFor('/trips/bangkok-hua-hin/february-18-2027'),
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <February18Page />;
+  return <February18Page showTripHelper={isTripHelperEnabled()} />;
 }

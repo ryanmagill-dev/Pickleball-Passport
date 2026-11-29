@@ -195,6 +195,22 @@ export const rateLimiters = {
   },
 
   /**
+   * Public trip-cost helper: 5 requests per 10 minutes per IP.
+   * Keeps the free AI Gateway allowance from being drained.
+   */
+  tripHelper: () => {
+    const client = getRedis();
+    if (!client) return null;
+
+    return new Ratelimit({
+      redis: client,
+      limiter: Ratelimit.slidingWindow(5, '10 m'),
+      prefix: 'ratelimit:trip-helper',
+      analytics: true,
+    });
+  },
+
+  /**
    * Global rate limit: 100 requests per minute per IP
    * Applied in middleware for all non-webhook routes
    */

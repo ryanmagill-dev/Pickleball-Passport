@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TripCostHelper } from "@/components/marketing/trip-cost-helper";
+import { isTripHelperEnabled } from "@/lib/trip-helper/enabled";
 import { metadataFor } from "@/lib/seo/indexable-pages";
 import { TripCalculator } from "./trip-calculator";
 
@@ -171,6 +173,14 @@ export default function ThailandPickleballCalculatorPage() {
 
       {/* Interactive Calculator Section */}
       <TripCalculator />
+
+      {isTripHelperEnabled() ? (
+        <section className="bg-[#FDF8F3] border-b border-[#B08D55]/15">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <TripCostHelper pagePath="/thailand-pickleball-calculator" />
+          </div>
+        </section>
+      ) : null}
 
       {/* Server-Rendered Reference Table: 2026 Thailand Pickleball Cost Benchmarks */}
       <section className="py-16 sm:py-20 bg-white border-b border-[#B08D55]/10">

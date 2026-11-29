@@ -5,10 +5,11 @@ import { ArrowRight, Calendar, MapPin, Users } from 'lucide-react';
 import { TripDetailLayout } from '@/components/trips/trip-detail-layout';
 import { TripSectionContentHuaHinFeb } from '@/components/trips/trip-section-content-hua-hin-feb';
 import { BackgroundVideo } from '@/components/marketing/background-video';
+import { TripCostHelper } from '@/components/marketing/trip-cost-helper';
 
 /* ─────────────────────── COMPONENT ─────────────────────── */
 
-export function February18Page() {
+export function February18Page({ showTripHelper = false }: { showTripHelper?: boolean }) {
   return (
     <main className="min-h-screen bg-[#FDF8F3]">
 
@@ -88,6 +89,14 @@ export function February18Page() {
           </svg>
         </div>
       </section>
+
+      {showTripHelper ? (
+        <section className="bg-[#FDF8F3]">
+          <div className="max-w-3xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+            <TripCostHelper variant="compact" pagePath="/trips/bangkok-hua-hin/february-18-2027" />
+          </div>
+        </section>
+      ) : null}
 
       {/* ── Standard Route A Details ── */}
       <TripDetailLayout

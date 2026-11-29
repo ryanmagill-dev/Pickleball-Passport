@@ -162,6 +162,14 @@
 - Triggers: `POST /api/trpc/[router].[procedure]`
 - Responsibilities: Route tRPC calls to appropriate router/procedure via HTTP
 
+**Public trip-cost helper (experimental):**
+- Location: `app/api/trip-helper/route.ts`, `lib/trip-helper/`, `components/marketing/trip-cost-helper.tsx`
+- Off unless `TRIP_HELPER_ENABLED` is true. Shown under the calculator and as a one-line box on the January and February trip pages.
+- Calls Vercel AI Gateway through the `ai` package with a pinned free-tier model only (`reflection/beam-free` by default). A non-free `AI_GATEWAY_MODEL` is refused. `maxRetries` is 0. A 429 is retried once. 402, 403, and credit or quota errors return the static prices and `/reserve` and do not call another model.
+- On Vercel, authentication is the deployment OIDC token. `AI_GATEWAY_API_KEY` is optional for local `next dev` only.
+- Rate limit is 5 requests per 10 minutes per IP via Upstash when configured. Without Redis, the route uses an in-memory cap plus a daily ceiling on that instance.
+- Separate from the logged-in dashboard agent at `app/api/agent/`.
+
 **Webhooks:**
 - Stripe: `app/api/webhooks/stripe/route.ts` → Payment verification
 - Clerk: `app/api/webhooks/clerk/route.ts` → User sync

@@ -7,6 +7,7 @@ import { TripSectionContentChiangMai } from '@/components/trips/trip-section-con
 import { useReserveHref } from '@/lib/hooks/use-reserve-href';
 import { JAN_SPOTS_LEFT, JAN_TOTAL_SPOTS } from '@/components/marketing/january/jan-trip';
 import { BackgroundVideo } from '@/components/marketing/background-video';
+import { TripCostHelper } from '@/components/marketing/trip-cost-helper';
 
 /* ─────────────────────── PHUKET DATA ─────────────────────── */
 
@@ -21,7 +22,7 @@ const phuketIncludes = [
 
 /* ─────────────────────── COMPONENT ─────────────────────── */
 
-export function January14Page() {
+export function January14Page({ showTripHelper = false }: { showTripHelper?: boolean }) {
   const reserveHref = useReserveHref();
 
   return (
@@ -202,6 +203,17 @@ export function January14Page() {
           </div>
         </div>
       </section>
+
+      {showTripHelper ? (
+        <section className="bg-white border-b border-[#B08D55]/10">
+          <div className="max-w-3xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+            <TripCostHelper
+              variant="compact"
+              pagePath="/trips/bangkok-chiang-mai/january-14-2027"
+            />
+          </div>
+        </section>
+      ) : null}
 
       {/* ── Standard Route B Details ── */}
       <TripDetailLayout

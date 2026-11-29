@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { January14Page } from './january-14-page';
 import { metadataFor } from '@/lib/seo/indexable-pages';
 import { absoluteShareUrl } from '@/lib/seo/share-image';
+import { isTripHelperEnabled } from '@/lib/trip-helper/enabled';
 
 const janTripJsonLd = {
   '@context': 'https://schema.org',
@@ -44,7 +45,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(janTripJsonLd) }}
       />
-      <January14Page />
+      <January14Page showTripHelper={isTripHelperEnabled()} />
     </>
   );
 }
