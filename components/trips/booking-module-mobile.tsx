@@ -31,6 +31,8 @@ export function BookingModuleMobile({
   hidePaymentPlan = false,
   privateRoomPrice,
   privateRoomLink,
+  balanceLink,
+  balanceAmount,
   reservePath,
   interestOnly = false,
   showTalkFirst = false,
@@ -143,6 +145,16 @@ export function BookingModuleMobile({
               <span className="text-xs font-semibold uppercase text-[#1D2D44]">Pay in Full</span>
               <span className="text-sm font-bold text-[#1D2D44]">${price.toLocaleString()}</span>
             </a>
+            {balanceLink && balanceAmount !== undefined && (
+              <a
+                href={balanceLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="col-span-2 pt-1 text-center text-xs font-semibold text-[#B08D55]"
+              >
+                Pay the ${balanceAmount.toLocaleString()} balance
+              </a>
+            )}
             {privateRoomLink && privateRoomPrice !== undefined && (
               <a
                 href={privateRoomLink}
