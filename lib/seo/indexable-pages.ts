@@ -164,6 +164,15 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     image: 'trips',
   },
   {
+    path: '/founder-video',
+    source: 'app/founder-video/page.tsx',
+    title: 'A Welcome from the Founders | The Pickleball Passport',
+    description:
+      'Watch a short welcome from co-founders Ryan Magill and Jaron Shoptaugh, then see the open 2027 pickleball trips in Thailand. All levels welcome.',
+    canonical: 'https://www.thepickleballpassport.org/founder-video',
+    image: 'trips',
+  },
+  {
     path: '/blog',
     source: 'app/(marketing)/blog/layout.tsx',
     title: 'Thailand Pickleball Blog | The Pickleball Passport',
