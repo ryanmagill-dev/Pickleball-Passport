@@ -8,6 +8,7 @@ import { Menu, X, Sparkles, BookOpen } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/logo';
 import { LanguageSwitcher } from '@/components/marketing/language-switcher';
 import { JAN_URL } from '@/components/marketing/january/jan-trip';
+import { TripsNav } from '@/components/marketing/trips-nav';
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -71,22 +72,26 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:items-center lg:space-x-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                  isActive(item.href)
-                    ? 'text-[#1D2D44] bg-[#F5E6D3]/50'
-                    : 'text-[#1D2D44]/70 hover:text-[#1D2D44] hover:bg-[#F5E6D3]/30'
-                }`}
-              >
-                {item.name}
-                {isActive(item.href) && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#B08D55] rounded-full" />
-                )}
-              </Link>
-            ))}
+            {navigation.map((item) =>
+              item.href === '/trips' ? (
+                <TripsNav key={item.name} variant="desktop" active={isActive(item.href)} />
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                    isActive(item.href)
+                      ? 'text-[#1D2D44] bg-[#F5E6D3]/50'
+                      : 'text-[#1D2D44]/70 hover:text-[#1D2D44] hover:bg-[#F5E6D3]/30'
+                  }`}
+                >
+                  {item.name}
+                  {isActive(item.href) && (
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#B08D55] rounded-full" />
+                  )}
+                </Link>
+              )
+            )}
           </div>
 
           {/* Desktop CTA + Language */}
@@ -132,27 +137,36 @@ export function Header() {
         {/* Mobile menu */}
         <div
           className={`lg:hidden transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'max-h-[600px] opacity-100 overflow-visible' : 'max-h-0 opacity-0 overflow-hidden'
+            mobileMenuOpen ? 'max-h-[85vh] opacity-100 overflow-y-auto' : 'max-h-0 opacity-0 overflow-hidden'
           }`}
         >
           <div className="border-t border-[#B08D55]/20 py-4">
             {/* Navigation Links */}
             <div className="space-y-1 pb-4">
-              {navigation.map((item, index) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block rounded-xl px-4 py-3 text-base font-medium transition-all duration-200 ${
-                    isActive(item.href)
-                      ? 'bg-gradient-to-r from-[#F5E6D3] to-[#FDF8F3] text-[#1D2D44] border-l-4 border-[#B08D55]'
-                      : 'text-[#1D2D44]/70 hover:bg-[#F5E6D3]/30 hover:text-[#1D2D44]'
-                  }`}
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item, index) =>
+                item.href === '/trips' ? (
+                  <TripsNav
+                    key={item.name}
+                    variant="mobile"
+                    active={isActive(item.href)}
+                    onNavigate={() => setMobileMenuOpen(false)}
+                  />
+                ) : (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block rounded-xl px-4 py-3 text-base font-medium transition-all duration-200 ${
+                      isActive(item.href)
+                        ? 'bg-gradient-to-r from-[#F5E6D3] to-[#FDF8F3] text-[#1D2D44] border-l-4 border-[#B08D55]'
+                        : 'text-[#1D2D44]/70 hover:bg-[#F5E6D3]/30 hover:text-[#1D2D44]'
+                    }`}
+                    style={{ animationDelay: `${index * 50}ms` }}
+                  >
+                    {item.name}
+                  </Link>
+                )
+              )}
             </div>
 
             {/* Mobile CTA Buttons */}

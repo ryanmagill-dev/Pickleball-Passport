@@ -91,7 +91,7 @@ const CALCULATOR_FAQS = [
   {
     question: "Is it better to book a DIY Thailand pickleball trip or join an organized group?",
     answer:
-      "If you have flexible time and enjoy coordinating Reclub waitlists, messaging venues on LINE a week ahead, and booking your own hotels and transfers, Thailand is very rewarding to travel independently. If you want guaranteed court blocks, 16 level-matched players, pro coaching, five-star riverside and boutique hotels, and zero logistics stress, a 9-day flagship trip saves 15 to 20 hours of planning. January 14 to 22, 2027 is $5,500. February 18 to 26, 2027 is $7,000.",
+      "If you have flexible time and enjoy coordinating Reclub waitlists, messaging venues on LINE a week ahead, and booking your own hotels and transfers, Thailand is very rewarding to travel independently. If you want guaranteed court blocks, 16 level-matched players, pro coaching, five-star riverside and boutique hotels, and zero logistics stress, a 9-day flagship trip saves 15 to 20 hours of planning. January 14 to 22, 2027 is $5,500. The other public 2027 trips are $7,000.",
   },
 ];
 
@@ -270,14 +270,14 @@ export default function ThailandPickleballCalculatorPage() {
                   Option 02 · Open 2027 Trips
                 </span>
                 <h3 className="font-serif text-xl font-bold text-[#1D2D44] mt-1 mb-3">
-                  January and February
+                  The 2027 lineup
                 </h3>
                 <p className="text-sm text-[#1D2D44]/75 leading-relaxed mb-4">
-                  Clinic Week in November 2026 has ended. The trips you can book now are January 14 to 22 in Bangkok and Chiang Mai, and February 18 to 26 in Bangkok and Hua Hin.
+                  Clinic Week in November 2026 has ended. Nine public trips are open, from January through December.
                 </p>
                 <ul className="space-y-2 text-xs text-[#1D2D44]/75 mb-6">
                   <li>• January 14 to 22, 2027: $5,500 per person, paid in full</li>
-                  <li>• February 18 to 26, 2027: $7,000 per person</li>
+                  <li>• The other eight 2027 departures: $7,000 per person, with a 25% deposit</li>
                 </ul>
               </div>
               <Link

@@ -56,7 +56,7 @@ export default function ClinicsPage() {
                 Clinic Week has ended
               </h1>
               <p className="text-xl text-white mb-8 max-w-2xl">
-                November 2 to 5, 2026 is over. The next trips are January 14 to 22, 2027 in Bangkok and Chiang Mai ({JAN_PRICE} per person, paid in full) and February 18 to 26, 2027 in Bangkok and Hua Hin ($7,000 per person).
+                November 2 to 5, 2026 is over. Nine public 2027 trips are open, starting with January 14 to 22 in Bangkok and Chiang Mai ({JAN_PRICE} per person, paid in full). The calendar also lists Hua Hin, Koh Chang, and Vietnam.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-10">

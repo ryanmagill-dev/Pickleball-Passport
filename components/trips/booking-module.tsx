@@ -7,6 +7,7 @@ import { DatesInterestCta } from '@/components/marketing/dates-interest-cta';
 
 interface BookingModuleProps {
   tripName?: string;
+  headline?: string;
   cities?: string;
   dates?: string;
   price?: number;
@@ -18,12 +19,16 @@ interface BookingModuleProps {
   hidePaymentPlan?: boolean;
   privateRoomPrice?: number;
   privateRoomLink?: string;
+  balanceLink?: string;
+  balanceAmount?: number;
+  reservePath?: string;
   interestOnly?: boolean;
 }
 
 export function BookingModule({
+  headline = 'Thailand',
   cities = 'Bangkok · Hua Hin',
-  dates = 'Multiple 2026–27 departures',
+  dates = 'Multiple 2026 to 2027 departures',
   price = 5500,
   depositAmount = 1163,
   depositLink,
@@ -33,6 +38,9 @@ export function BookingModule({
   hidePaymentPlan = false,
   privateRoomPrice,
   privateRoomLink,
+  balanceLink,
+  balanceAmount,
+  reservePath,
   interestOnly = false,
 }: BookingModuleProps) {
   const reserveHref = useReserveHref();
@@ -42,7 +50,7 @@ export function BookingModule({
       {/* Header */}
       <div className="relative h-[180px] bg-gradient-to-br from-[#1D2D44] via-[#495F87] to-[#7587A5] rounded-t-2xl flex flex-col items-center justify-center">
         <h3 className="font-serif text-2xl text-white font-semibold tracking-wide">
-          Thailand
+          {headline}
         </h3>
         <p className="text-white/70 text-sm mt-1 text-center px-4">
           {cities}
@@ -116,7 +124,34 @@ export function BookingModule({
             >
               Reserve Your Spot · ${price.toLocaleString()}
             </a>
+          ) : depositLink ? (
+            <a
+              href={depositLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full min-h-12 px-5 py-3 items-center justify-center text-center rounded-xl uppercase tracking-wider bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-semibold text-sm shadow-lg shadow-[#B08D55]/25 hover:shadow-xl hover:shadow-[#B08D55]/30 transition-all hover:-translate-y-0.5"
+            >
+              Pay 25% Deposit · ${depositAmount.toLocaleString()}
+            </a>
+          ) : reservePath ? (
+            <Link
+              href={reservePath}
+              className="flex w-full min-h-12 px-5 py-3 items-center justify-center text-center rounded-xl uppercase tracking-wider bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-semibold text-sm shadow-lg shadow-[#B08D55]/25 hover:shadow-xl hover:shadow-[#B08D55]/30 transition-all hover:-translate-y-0.5"
+            >
+              Reserve this departure
+            </Link>
           ) : null}
+
+          {balanceLink && balanceAmount !== undefined && (
+            <a
+              href={balanceLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-center text-xs font-semibold text-[#B08D55] hover:text-[#8D7144] transition-colors"
+            >
+              Pay the ${balanceAmount.toLocaleString()} balance
+            </a>
+          )}
 
           {privateRoomLink && privateRoomPrice !== undefined && (
             <a

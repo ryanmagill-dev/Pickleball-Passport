@@ -53,7 +53,7 @@ export function TripCostHelper({ pagePath, variant = 'card' }: Props) {
     event.preventDefault();
     const trimmed = question.trim();
     if (!trimmed) {
-      setFormError('Enter a question about trip cost.');
+      setFormError('Enter a question about a trip.');
       return;
     }
     if (trimmed.length > TRIP_HELPER_MAX_QUESTION_LENGTH) {

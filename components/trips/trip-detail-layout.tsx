@@ -7,6 +7,7 @@ import { BookingModuleMobile } from './booking-module-mobile';
 
 interface TripDetailLayoutProps {
   tripName?: string;
+  headline?: string;
   cities?: string;
   dates?: string;
   price?: number;
@@ -18,6 +19,9 @@ interface TripDetailLayoutProps {
   hidePaymentPlan?: boolean;
   privateRoomPrice?: number;
   privateRoomLink?: string;
+  balanceLink?: string;
+  balanceAmount?: number;
+  reservePath?: string;
   interestOnly?: boolean;
   /** January mobile bar: a schedule-a-call button beside Reserve. */
   showTalkFirst?: boolean;
@@ -26,6 +30,7 @@ interface TripDetailLayoutProps {
 
 export function TripDetailLayout({
   tripName,
+  headline,
   cities,
   dates,
   price,
@@ -37,6 +42,9 @@ export function TripDetailLayout({
   hidePaymentPlan,
   privateRoomPrice,
   privateRoomLink,
+  balanceLink,
+  balanceAmount,
+  reservePath,
   interestOnly = false,
   showTalkFirst = false,
   ContentComponent,
@@ -87,6 +95,7 @@ export function TripDetailLayout({
               <Suspense>
                 <BookingModule
                   tripName={tripName}
+                  headline={headline}
                   cities={cities}
                   dates={dates}
                   price={price}
@@ -98,6 +107,9 @@ export function TripDetailLayout({
                   hidePaymentPlan={hidePaymentPlan}
                   privateRoomPrice={privateRoomPrice}
                   privateRoomLink={privateRoomLink}
+                  balanceLink={balanceLink}
+                  balanceAmount={balanceAmount}
+                  reservePath={reservePath}
                   interestOnly={interestOnly}
                 />
               </Suspense>
@@ -119,6 +131,9 @@ export function TripDetailLayout({
           hidePaymentPlan={hidePaymentPlan}
           privateRoomPrice={privateRoomPrice}
           privateRoomLink={privateRoomLink}
+          balanceLink={balanceLink}
+          balanceAmount={balanceAmount}
+          reservePath={reservePath}
           interestOnly={interestOnly}
           showTalkFirst={showTalkFirst}
         />
