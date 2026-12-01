@@ -19,8 +19,6 @@ interface TripDetailLayoutProps {
   hidePaymentPlan?: boolean;
   privateRoomPrice?: number;
   privateRoomLink?: string;
-  balanceLink?: string;
-  balanceAmount?: number;
   reservePath?: string;
   interestOnly?: boolean;
   /** January mobile bar: a schedule-a-call button beside Reserve. */
@@ -42,8 +40,6 @@ export function TripDetailLayout({
   hidePaymentPlan,
   privateRoomPrice,
   privateRoomLink,
-  balanceLink,
-  balanceAmount,
   reservePath,
   interestOnly = false,
   showTalkFirst = false,
@@ -107,8 +103,6 @@ export function TripDetailLayout({
                   hidePaymentPlan={hidePaymentPlan}
                   privateRoomPrice={privateRoomPrice}
                   privateRoomLink={privateRoomLink}
-                  balanceLink={balanceLink}
-                  balanceAmount={balanceAmount}
                   reservePath={reservePath}
                   interestOnly={interestOnly}
                 />
@@ -131,8 +125,6 @@ export function TripDetailLayout({
           hidePaymentPlan={hidePaymentPlan}
           privateRoomPrice={privateRoomPrice}
           privateRoomLink={privateRoomLink}
-          balanceLink={balanceLink}
-          balanceAmount={balanceAmount}
           reservePath={reservePath}
           interestOnly={interestOnly}
           showTalkFirst={showTalkFirst}

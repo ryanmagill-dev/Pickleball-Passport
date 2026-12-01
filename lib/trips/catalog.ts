@@ -48,23 +48,38 @@ const NOT_INCLUDED = [
   'Gratuities for guides, drivers, and hotel staff',
 ];
 
-function hostedBasics(stay: string, extras: string[] = []): string[] {
+export const PICKLEBALL_HOURS =
+  '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players';
+
+export const THAI_GROUND_TEAM =
+  'A dedicated on-the-ground team in Bangkok, local Thai DMC partners, and bilingual Thai staff';
+
+export const VIETNAM_GROUND_TEAM =
+  'A dedicated on-the-ground team based out of Hanoi, local Vietnamese DMC partners, and bilingual Vietnamese staff';
+
+function hostedBasics(
+  stay: string,
+  extras: string[] = [],
+  groundTeam: string = THAI_GROUND_TEAM,
+): string[] {
   return [
     '9 days and 8 nights, double occupancy',
     stay,
     'Daily breakfast',
     'Welcome and farewell group dinners',
     'Ground transfers with the group, including the airport',
-    '10 to 12 hours of coached pickleball and instruction',
+    PICKLEBALL_HOURS,
     'Court time, fees, and equipment for the scheduled sessions',
     'Culture and wellness time between court days',
-    'A dedicated on-the-ground team in Bangkok, local Thai DMC partners, and bilingual Thai staff',
+    groundTeam,
     ...extras,
   ];
 }
 
-const FLAGSHIP_DEPOSIT =
-  'A 25% deposit of $1,750 holds your place. It is non-refundable and transferable. The balance is $5,250.';
+export function flagshipDepositNote(depositUsd: number): string {
+  const deposit = depositUsd.toLocaleString('en-US');
+  return `A 25% deposit of $${deposit} holds your place. Deposits are non-refundable, but transferable to another trip or person. The remaining balance is due within 90 days of departure.`;
+}
 
 const CHIANG_MAI_MEDIA: TripMedia = {
   kind: 'video',
@@ -122,13 +137,13 @@ function chiangMaiFlagship(input: {
       'Court days and culture days alternate. Mornings are for coached play. Afternoons open into temples, the old city, or a slow river hour. All levels welcome.',
     stay: 'Five-star riverside stays in Bangkok and Chiang Mai. The specific hotels are confirmed closer to departure.',
     pickleball:
-      '10 to 12 hours of coached pickleball and instruction across both cities, grouped so each drill fits your game. All levels welcome.',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players across both cities, grouped so each drill fits your game. All levels welcome.',
     adventures:
       'The main adventures are coached play in Bangkok and Chiang Mai, a visit to Elephant Nature Park, and time in the northern mountains. No Phuket extension is on sale for this departure.',
     highlights: [
       'Bangkok culture first, then the northern mountains in Chiang Mai',
       'A visit to Elephant Nature Park',
-      '10 to 12 hours of coached pickleball and instruction',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players',
       'No Phuket extension on this departure',
     ],
     included: hostedBasics('Five-star riverside stays in Bangkok and Chiang Mai', [
@@ -171,14 +186,14 @@ function kohChangFlagship(input: {
       'Two nights of Bangkok, then a longer island stretch. Play and beach days alternate so the group is not on court every morning. All levels welcome.',
     stay: 'A beachfront five-star resort steps from the courts. The hotel name is confirmed closer to departure.',
     pickleball:
-      '10 to 12 hours of coached pickleball and instruction. On Koh Chang you play on 6 covered courts at Koh Chang Sports Arena, steps from the beach. All levels welcome.',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players. On Koh Chang you play on 6 covered courts at Koh Chang Sports Arena, steps from the beach. All levels welcome.',
     adventures:
       'The main adventures are two nights of Bangkok, then six nights on Koh Chang, with 6 covered courts at Koh Chang Sports Arena steps from the beach and a beachfront five-star resort.',
     highlights: [
       '2 nights in Bangkok, then 6 nights on Koh Chang',
       '6 covered courts at Koh Chang Sports Arena, steps from the beach',
       'A quieter island, ranked #1 for beaches in National Geographic Travel\'s Southeast Asia island guide',
-      '10 to 12 hours of coached pickleball and instruction',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players',
     ],
     included: hostedBasics('A beachfront five-star resort steps from the courts on Koh Chang', [
       'Group transfer between Bangkok and Koh Chang',
@@ -283,7 +298,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
       'Pickleball and culture or wellness days alternate, so you are not on court every morning. Hanoi comes first. The group then moves to Da Nang. All levels welcome.',
     stay: 'Handpicked five-star resorts in Hanoi and Da Nang. Hotel names are confirmed closer to departure.',
     pickleball:
-      '10 to 12 hours of coached pickleball and instruction, split across Hanoi and Da Nang. All levels welcome.',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players, split across Hanoi and Da Nang. All levels welcome.',
     adventures:
       'The main adventures are Hanoi, a Hoi An day trip, and Da Nang. There is no Ha Long overnight. Pickleball days alternate with culture and wellness days.',
     highlights: [
@@ -292,10 +307,14 @@ export const publicDepartures: readonly PublicDeparture[] = [
       'No Ha Long overnight',
       'Alternating pickleball and culture or wellness days',
     ],
-    included: hostedBasics('Handpicked five-star resorts in Hanoi and Da Nang', [
-      'The group moves together from Hanoi to Da Nang',
-      'A Hoi An day trip',
-    ]),
+    included: hostedBasics(
+      'Handpicked five-star resorts in Hanoi and Da Nang',
+      [
+        'The group moves together from Hanoi to Da Nang',
+        'A Hoi An day trip',
+      ],
+      VIETNAM_GROUND_TEAM,
+    ),
     notIncluded: [...NOT_INCLUDED, 'A Ha Long overnight'],
     media: VIETNAM_MEDIA,
   },
@@ -339,13 +358,13 @@ export const publicDepartures: readonly PublicDeparture[] = [
       'Bangkok first, then the coast. Court mornings and open afternoons for the beach, the pool, or town. All levels welcome.',
     stay: 'A five-star stay in Bangkok and a beachfront five-star resort in Hua Hin. Hotel names are confirmed closer to departure.',
     pickleball:
-      '10 to 12 hours of coached pickleball and instruction. Bluport in Hua Hin is outdoor. It is not roofed and it is not air-conditioned. All levels welcome.',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players. Bluport in Hua Hin is outdoor. It is not roofed and it is not air-conditioned. All levels welcome.',
     adventures:
       'The main adventures are Bangkok, then coastal Hua Hin, with outdoor pickleball at Bluport. Bluport is not roofed and it is not air-conditioned.',
     highlights: [
       'Bangkok, then the Gulf coast in Hua Hin',
       'Outdoor play at Bluport, not roofed and not air-conditioned',
-      '10 to 12 hours of coached pickleball and instruction',
+      '10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players',
     ],
     included: hostedBasics('A five-star stay in Bangkok and a beachfront resort in Hua Hin', [
       'Private ground transfer between Bangkok and Hua Hin',
@@ -378,8 +397,6 @@ export const publicDepartures: readonly PublicDeparture[] = [
     season: 'This departure is peak dry season on the island.',
   }),
 ];
-
-export const FLAGSHIP_DEPOSIT_NOTE = FLAGSHIP_DEPOSIT;
 
 export function departureBySlug(slug: string): PublicDeparture {
   const found = publicDepartures.find((departure) => departure.slug === slug);

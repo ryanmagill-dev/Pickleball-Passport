@@ -11,6 +11,9 @@ interface Partner {
   siteName: string;
   imageSrc?: string;
   imageType: 'photo' | 'logo' | 'logo-dark';
+  imageClassName?: string;
+  imageAreaClassName?: string;
+  imageAlt?: string;
   imagePlaceholder: string;
   pullQuote?: string;
   logoSrc?: string;
@@ -19,17 +22,35 @@ interface Partner {
 
 const partners: Partner[] = [
   {
-    name: 'Bharat "BK" Karunakaran',
-    credentialLine: 'Bharat "BK" Karunakaran · BK Pickleball · Pro Player & Content Creator',
-    category: 'Pro Player & Content Creator',
-    bio: 'Bharat "BK" Karunakaran is a Professional Pickleball Player and Content Creator based in Orlando, and a featured guest coach on TPP departures. Originally from Chennai, India, BK came up in tennis and badminton from age five, studied Sport Management at NC State, and spent three years with the USTA as National Coordinator of Junior Programs before going full-time pickleball pro in 2024. A Level 1 PPR Certified Pro with a 5.5 DUPR, BK has tournament wins over Anna Bright, Parris Todd, and multiple Top 100 PPA pros. Find him at @bk_pickleball.',
-    siteUrl: 'https://www.bk-pickleball.com',
-    siteName: 'bk-pickleball.com',
-    imageSrc: '/bk-karunakaran.jpeg',
+    name: 'Neil Friedenberg',
+    credentialLine: 'Neil Friedenberg · The Dinking Dad · Pickleball Coach & Community Builder',
+    category: 'Coach & Community Builder',
+    bio: 'Neil Friedenberg is the founder of The Dinking Dad, a community platform for pickleball players who take the game seriously, but not themselves. He\'s been playing and coaching since the late 1980s, with pickleball literally in his DNA: his father is Mark "Yoda" Friedenberg, USA Pickleball co-founder and inaugural Hall of Fame inductee. Equal parts family man, longtime advocate, and craft beer enthusiast, Neil built his following on the idea that pickleball is best with good company and a cold one within reach. He brings exactly that to TPP trips.',
+    pullQuote: 'You can take a lot of wrong turns in life and still end up exactly where you\'re supposed to be, usually at a pickleball court.',
+    siteUrl: 'https://thedinkingdad.com',
+    siteName: 'thedinkingdad.com',
+    imageSrc: '/neil-friedenberg.png',
     imageType: 'photo',
-    imagePlaceholder: 'BK',
-    logoSrc: '/bk-logo.png',
-    logoDark: true,
+    imagePlaceholder: 'Neil',
+    logoSrc: '/dinking-dad-logo-new.png',
+    logoDark: false,
+  },
+  {
+    name: 'Siree & Sang Chanyaputhipong',
+    credentialLine: 'Siree & Sang Chanyaputhipong · Arise Pickleball · On-the-Ground Partners & Coaches',
+    category: 'On-the-Ground Partners',
+    bio: 'Siree and Sang Chanyaputhipong are the co-founders of Arise Pickleball and the on-the-ground team behind every TPP Bangkok session. Sang is a PPR Level 1 Certified pickleball coach and CEO of Fulfilled Purpose Coaching, where he works with executives and entrepreneurs on leadership and whole-person growth. Siree is a John Maxwell Certified Coach, certified Health Coach, Personal Trainer, and Fitness Nutrition Specialist whose wellness framework, built around Active Living, Nourishment, and Rest, runs through everything Arise does. Together they\'ve built one of Bangkok\'s fastest-growing pickleball and wellness communities. Their coaching spans all levels, their hospitality is genuine, and their facility is where TPP guests play every Bangkok trip.',
+    pullQuote: 'Health is not the goal of life, but a powerful resource for leading, serving, and thriving in it.',
+    siteUrl: 'https://www.arisepickleball.com',
+    siteName: 'arisepickleball.com',
+    imageSrc: '/arise-siree-sang-court.jpg',
+    imageAlt: 'Siree and Sang Chanyaputhipong on court with Arise Pickleball',
+    imageType: 'photo',
+    imageAreaClassName: 'h-72 sm:h-80',
+    imageClassName: 'object-cover object-[center_40%]',
+    imagePlaceholder: 'Arise',
+    logoSrc: '/Arise-Pickleball-Black-02.png',
+    logoDark: false,
   },
   {
     name: 'Travis Rhea',
@@ -46,32 +67,31 @@ const partners: Partner[] = [
     logoDark: false,
   },
   {
-    name: 'Siree & Sang Chanyaputhipong',
-    credentialLine: 'Siree & Sang Chanyaputhipong · Arise Pickleball · On-the-Ground Partners & Coaches',
-    category: 'On-the-Ground Partners',
-    bio: 'Siree and Sang Chanyaputhipong are the co-founders of Arise Pickleball and the on-the-ground team behind every TPP Bangkok session. Sang is a PPR Level 1 Certified pickleball coach and CEO of Fulfilled Purpose Coaching, where he works with executives and entrepreneurs on leadership and whole-person growth. Siree is a John Maxwell Certified Coach, certified Health Coach, Personal Trainer, and Fitness Nutrition Specialist whose wellness framework, built around Active Living, Nourishment, and Rest, runs through everything Arise does. Together they\'ve built one of Bangkok\'s fastest-growing pickleball and wellness communities. Their coaching spans all levels, their hospitality is genuine, and their facility is where TPP guests play every Bangkok trip.',
-    pullQuote: 'Health is not the goal of life, but a powerful resource for leading, serving, and thriving in it.',
-    siteUrl: 'https://www.arisepickleball.com',
-    siteName: 'arisepickleball.com',
-    imageSrc: '/Arise-Pickleball-Black-02.png',
-    imageType: 'logo',
-    imagePlaceholder: 'Arise',
-    logoSrc: '/Arise-Pickleball-Black-02.png',
-    logoDark: false,
+    name: 'Bharat "BK" Karunakaran',
+    credentialLine: 'Bharat "BK" Karunakaran · BK Pickleball · Pro Player & Content Creator',
+    category: 'Pro Player & Content Creator',
+    bio: 'Bharat "BK" Karunakaran is a Professional Pickleball Player and Content Creator based in Orlando, and a featured guest coach on TPP departures. Originally from Chennai, India, BK came up in tennis and badminton from age five, studied Sport Management at NC State, and spent three years with the USTA as National Coordinator of Junior Programs before going full-time pickleball pro in 2024. A Level 1 PPR Certified Pro with a 5.5 DUPR, BK has tournament wins over Anna Bright, Parris Todd, and multiple Top 100 PPA pros. Find him at @bk_pickleball.',
+    siteUrl: 'https://www.bk-pickleball.com',
+    siteName: 'bk-pickleball.com',
+    imageSrc: '/bk-karunakaran.jpeg',
+    imageType: 'photo',
+    imagePlaceholder: 'BK',
+    logoSrc: '/bk-logo.png',
+    logoDark: true,
   },
   {
-    name: 'Neil Friedenberg',
-    credentialLine: 'Neil Friedenberg · The Dinking Dad · Pickleball Coach & Community Builder',
-    category: 'Coach & Community Builder',
-    bio: 'Neil Friedenberg is the founder of The Dinking Dad, a community platform for pickleball players who take the game seriously, but not themselves. He\'s been playing and coaching since the late 1980s, with pickleball literally in his DNA: his father is Mark "Yoda" Friedenberg, USA Pickleball co-founder and inaugural Hall of Fame inductee. Equal parts family man, longtime advocate, and craft beer enthusiast, Neil built his following on the idea that pickleball is best with good company and a cold one within reach. He brings exactly that to TPP trips.',
-    pullQuote: 'You can take a lot of wrong turns in life and still end up exactly where you\'re supposed to be, usually at a pickleball court.',
-    siteUrl: 'https://thedinkingdad.com',
-    siteName: 'thedinkingdad.com',
-    imageSrc: '/neil-friedenberg.png',
+    name: 'Brian Conger',
+    credentialLine: 'Brian Conger · Koh Chang Sports Arena · Owner & Operator, Koh Chang, Thailand',
+    category: 'Owner & Operator',
+    bio: 'Brian Conger is the Owner and Operator of Koh Chang Sports Arena on Koh Chang, Thailand. After a 42-year career in casino and hospitality, in senior leadership over large operations, teams, and guest experience, he retired in 2023 as Director of Casino Operations. Retirement did not mean slowing down. Certified as a personal trainer in 2012, he has long helped others build strength and stay active. He discovered pickleball in 2017, moved to Thailand for good in 2023, and got involved in growing the game, connecting players, and building the local community. In October 2026 he opened Koh Chang Sports Arena: six professional pickleball courts for recreational and competitive play, a full-size gym for strength and cardio, and a Muay Thai facility with two accomplished trainers. He wants it to be a welcoming place where residents, expatriates, and visitors train, compete, and make lasting friendships.',
+    pullQuote: 'After 42 years in casino operations, I wanted my next chapter to be something I truly love. Owning a gym and pickleball arena isn\'t just another career for me. It\'s a labor of passion. I get to combine my business experience with my love of fitness, sports, and bringing people together. What could be better than that?',
+    siteUrl: '#',
+    siteName: '',
+    imageSrc: '/koh-chang-sports-arena.jpg',
+    imageAlt: 'Covered pickleball courts at Koh Chang Sports Arena',
     imageType: 'photo',
-    imagePlaceholder: 'Neil',
-    logoSrc: '/dinking-dad-logo-new.png',
-    logoDark: false,
+    imageClassName: 'object-cover object-center',
+    imagePlaceholder: 'Koh Chang',
   },
 ];
 
@@ -86,14 +106,14 @@ function PartnerCard({ partner }: { partner: Partner }) {
   return (
     <div className="bg-white rounded-2xl shadow-xl shadow-[#1D2D44]/10 border border-[#B08D55]/10 overflow-hidden flex flex-col">
       {/* Image area */}
-      <div className={`relative h-56 ${headerBg} flex items-center justify-center overflow-hidden`}>
+      <div className={`relative ${partner.imageAreaClassName ?? 'h-56'} ${headerBg} flex items-center justify-center overflow-hidden`}>
         {partner.imageSrc ? (
           partner.imageType === 'photo' ? (
             <Image
               src={partner.imageSrc}
-              alt={partner.name}
+              alt={partner.imageAlt ?? partner.name}
               fill
-              className="object-cover object-top"
+              className={partner.imageClassName ?? 'object-cover object-top'}
               sizes="(max-width: 768px) 100vw, 33vw"
             />
           ) : (
@@ -130,7 +150,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
         {/* Pull quote */}
         {partner.pullQuote && (
           <blockquote className="border-l-2 border-[#B08D55] pl-3 mb-5">
-            <p className="text-sm italic text-[#B08D55]">"{partner.pullQuote}"</p>
+            <p className="text-sm italic text-[#B08D55]">{`"${partner.pullQuote}"`}</p>
           </blockquote>
         )}
 
