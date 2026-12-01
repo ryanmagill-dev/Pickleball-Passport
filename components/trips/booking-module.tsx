@@ -19,8 +19,6 @@ interface BookingModuleProps {
   hidePaymentPlan?: boolean;
   privateRoomPrice?: number;
   privateRoomLink?: string;
-  balanceLink?: string;
-  balanceAmount?: number;
   reservePath?: string;
   interestOnly?: boolean;
 }
@@ -38,8 +36,6 @@ export function BookingModule({
   hidePaymentPlan = false,
   privateRoomPrice,
   privateRoomLink,
-  balanceLink,
-  balanceAmount,
   reservePath,
   interestOnly = false,
 }: BookingModuleProps) {
@@ -141,17 +137,6 @@ export function BookingModule({
               Reserve this departure
             </Link>
           ) : null}
-
-          {balanceLink && balanceAmount !== undefined && (
-            <a
-              href={balanceLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center text-xs font-semibold text-[#B08D55] hover:text-[#8D7144] transition-colors"
-            >
-              Pay the ${balanceAmount.toLocaleString()} balance
-            </a>
-          )}
 
           {privateRoomLink && privateRoomPrice !== undefined && (
             <a

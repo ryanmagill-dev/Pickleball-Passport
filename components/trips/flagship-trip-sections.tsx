@@ -5,7 +5,12 @@ import Link from 'next/link';
 import { CheckCircle, XCircle } from 'lucide-react';
 import { type TripSection } from '@/components/trips/trip-sidebar-nav';
 import { TravelInsuranceSection } from '@/components/trips/travel-insurance-section';
-import { FLAGSHIP_DEPOSIT_NOTE, type PublicDeparture } from '@/lib/trips/catalog';
+import {
+  flagshipDepositNote,
+  THAI_GROUND_TEAM,
+  VIETNAM_GROUND_TEAM,
+  type PublicDeparture,
+} from '@/lib/trips/catalog';
 import { checkoutTarget, DEPARTURE_PAYMENT_LINKS } from '@/lib/trips/payment-links';
 
 const DepartureContext = createContext<PublicDeparture | null>(null);
@@ -24,6 +29,11 @@ function useDeparture(): PublicDeparture {
   const departure = useContext(DepartureContext);
   if (!departure) throw new Error('Flagship sections require a departure');
   return departure;
+}
+
+function groundTeamSentence(departure: PublicDeparture): string {
+  const team = departure.destinationId === 'vietnam' ? VIETNAM_GROUND_TEAM : THAI_GROUND_TEAM;
+  return team.charAt(0).toLowerCase() + team.slice(1);
 }
 
 function BulletList({ items, tone = 'included' }: { items: readonly string[]; tone?: 'included' | 'excluded' }) {
@@ -104,14 +114,17 @@ export function FlagshipSections({ activeSection }: { activeSection: TripSection
         <div>
           <h3 className="font-semibold text-[#1D2D44]">How does payment work?</h3>
           <p className="mt-1 text-sm leading-relaxed text-[#1D2D44]/75">
-            {FLAGSHIP_DEPOSIT_NOTE} The private room add-on is ${departure.privateRoomUsd.toLocaleString()}.
+            {departure.depositUsd != null
+              ? `${flagshipDepositNote(departure.depositUsd)} `
+              : 'This departure is paid in full at booking. '}
+            The private room add-on is ${departure.privateRoomUsd.toLocaleString('en-US')}.
           </p>
         </div>
         <div>
           <h3 className="font-semibold text-[#1D2D44]">Who is on the ground?</h3>
           <p className="mt-1 text-sm leading-relaxed text-[#1D2D44]/75">
-            Co-founders Jaron Shoptaugh and Ryan Magill plan the trip. In country you are with a dedicated
-            on-the-ground team in Bangkok, local Thai DMC partners, and bilingual Thai staff.
+            Co-founders Jaron Shoptaugh and Ryan Magill plan the trip. In country you are with{' '}
+            {groundTeamSentence(departure)}.
           </p>
         </div>
       </div>
@@ -123,8 +136,10 @@ export function FlagshipSections({ activeSection }: { activeSection: TripSection
       <div className="space-y-4">
         <h2 className="font-serif text-3xl font-bold text-[#1D2D44]">Cancellation</h2>
         <p className="text-sm leading-relaxed text-[#1D2D44]/75">
-          The $1,750 deposit is non-refundable and transferable to another departure. The $5,250 balance follows the
-          schedule on the refund policy page.
+          {departure.depositUsd != null
+            ? `A 25% deposit of $${departure.depositUsd.toLocaleString('en-US')} is non-refundable, but transferable to another trip or person. The remaining balance is due within 90 days of departure. `
+            : 'This departure is paid in full at booking. '}
+          Refunds on payments beyond the deposit follow the schedule on the refund policy page.
         </p>
         <Link href="/refund-policy" className="text-sm font-semibold text-[#B08D55] hover:text-[#8D7144]">
           Read the refund policy
@@ -148,7 +163,11 @@ export function FlagshipSections({ activeSection }: { activeSection: TripSection
           ${departure.priceUsd.toLocaleString()}
           <span className="ml-1 text-sm font-normal text-[#1D2D44]/50">per person, double occupancy</span>
         </p>
-        <p className="mt-2 text-sm text-[#1D2D44]/70">{FLAGSHIP_DEPOSIT_NOTE}</p>
+        <p className="mt-2 text-sm text-[#1D2D44]/70">
+          {departure.depositUsd != null
+            ? flagshipDepositNote(departure.depositUsd)
+            : 'This departure is paid in full at booking.'}
+        </p>
         <p className="mt-2 text-sm text-[#1D2D44]/70">
           Private room add-on: ${departure.privateRoomUsd.toLocaleString()}.{' '}
           {privateRoom.external ? (
