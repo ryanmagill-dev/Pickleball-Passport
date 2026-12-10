@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <JsonLd data={febTripJsonLd} />
+      {departure.paused ? null : <JsonLd data={febTripJsonLd} />}
       <February18Page showTripHelper={isTripHelperEnabled()} />
     </>
   );

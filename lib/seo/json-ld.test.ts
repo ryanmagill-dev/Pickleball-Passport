@@ -22,6 +22,14 @@ describe('departureIsoDates', () => {
 
 describe('buildTouristTripJsonLd', () => {
   it('matches the catalog price, dates and url for every listed departure', () => {
+    const may = listedDepartures().find((departure) => departure.slug === 'chiang-mai-may-6-2027');
+    expect(may?.route).toBe('Bangkok + Koh Chang');
+    expect(may && buildTouristTripJsonLd(may).name).toBe(
+      'Bangkok + Koh Chang Pickleball Trip, May 6 to 14, 2027',
+    );
+    for (const departure of publicDepartures.filter((item) => item.paused)) {
+      expect(listedDepartures().some((item) => item.slug === departure.slug)).toBe(false);
+    }
     for (const departure of listedDepartures()) {
       const ld = buildTouristTripJsonLd(departure);
       expect(ld['@type']).toContain('TouristTrip');

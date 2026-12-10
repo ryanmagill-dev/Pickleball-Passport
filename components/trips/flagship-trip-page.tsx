@@ -52,7 +52,7 @@ export function FlagshipTripPage({ path, showTripHelper = false }: { path: strin
 
   return (
     <DepartureProvider departure={departure}>
-      <JsonLd data={jsonLd} />
+      {departure.paused ? null : <JsonLd data={jsonLd} />}
       <main className="min-h-screen bg-[#FDF8F3]">
         <section className="relative overflow-hidden py-16 text-white sm:py-20">
           {departure.media.kind === 'video' ? (
