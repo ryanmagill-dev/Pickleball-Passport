@@ -1,17 +1,28 @@
-'use client';
-
-import { Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { forwardSearchParams } from '@/lib/attribution';
+import { DISCOVERY_CALL_CALENDAR_URL } from '@/lib/booking-calendar';
 
-const GHL_CALENDAR_URL = 'https://api.leadconnectorhq.com/widget/bookings/tpp-discoverycall';
+type SearchParams = Record<string, string | string[] | undefined>;
 
-function ReserveForm() {
-  const searchParams = useSearchParams();
-  // Search params are available during SSR. Cookie-only credit is added by
-  // AffiliateTracker after hydration, so the server and client markup match.
-  const iframeSrc = forwardSearchParams(GHL_CALENDAR_URL, searchParams.toString());
+function toQueryString(params: SearchParams): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === 'string') query.set(key, value);
+    else if (Array.isArray(value) && value[0] !== undefined) query.set(key, value[0]);
+  }
+  return query.toString();
+}
+
+// Server component: the H1 and the calendar iframe are in the server HTML, so the
+// page no longer renders empty and then pushes the footer down after hydration.
+// Search params are read on the server. Cookie-only credit is added by
+// AffiliateTracker after hydration, as before.
+export default async function ReservePage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const iframeSrc = forwardSearchParams(DISCOVERY_CALL_CALENDAR_URL, toQueryString(await searchParams));
 
   return (
     <main className="min-h-screen bg-[#FDF8F3]">
@@ -47,13 +58,5 @@ function ReserveForm() {
         </div>
       </section>
     </main>
-  );
-}
-
-export default function ReservePage() {
-  return (
-    <Suspense>
-      <ReserveForm />
-    </Suspense>
   );
 }

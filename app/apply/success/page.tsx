@@ -3,13 +3,13 @@
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
-import Script from 'next/script';
+import { DISCOVERY_CALL_CALENDAR_URL } from '@/lib/booking-calendar';
 
 /**
  * Application Success Page
  *
  * Shown after successful application submission
- * Includes next steps and Calendly scheduling
+ * Includes next steps and the discovery-call calendar
  */
 export default function ApplicationSuccessPage() {
   return (
@@ -53,7 +53,7 @@ export default function ApplicationSuccessPage() {
                 <div>
                   <p className="font-semibold text-slate-900">Book a Consultation Call</p>
                   <p className="text-sm text-slate-600">
-                    Schedule a quick 15-minute call with our team to discuss your trip, answer questions, and get you booked.
+                    Schedule a quick 30-minute call with our team to discuss your trip, answer questions, and get you booked.
                   </p>
                 </div>
               </div>
@@ -82,19 +82,15 @@ export default function ApplicationSuccessPage() {
             </div>
           </div>
 
-          {/* Calendly Embed */}
+          {/* Discovery-call calendar (same GHL calendar as /reserve) */}
           <div className="mb-8">
             <h2 className="text-xl font-semibold text-slate-900 mb-4">
               Schedule a Consultation Call
             </h2>
-            <div
-              className="calendly-inline-widget"
-              data-url="https://calendly.com/jaron-thepickleballpassport/15min"
-              style={{ minWidth: '280px', height: '630px' }}
-            />
-            <Script
-              src="https://assets.calendly.com/assets/external/widget.js"
-              strategy="lazyOnload"
+            <iframe
+              src={DISCOVERY_CALL_CALENDAR_URL}
+              style={{ width: '100%', minWidth: '280px', height: '700px', border: 'none', borderRadius: '8px' }}
+              title="Book a Discovery Call"
             />
           </div>
 

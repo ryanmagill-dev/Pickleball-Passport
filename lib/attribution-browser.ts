@@ -83,7 +83,7 @@ export function decorateDocument(root: ParentNode, params: Record<string, string
   });
 
   root.querySelectorAll<HTMLIFrameElement>(
-    'iframe[src*="leadconnectorhq.com/widget/form"], iframe[src*="leadconnectorhq.com/widget/bookings"]'
+    'iframe[src*="leadconnectorhq.com/widget/form"], iframe[src*="leadconnectorhq.com/widget/bookings"], iframe[src*="leadconnectorhq.com/widget/booking/"]'
   ).forEach((frame) => {
     decorateAttribute(frame, 'src', ORIGINAL_SRC, params);
   });
