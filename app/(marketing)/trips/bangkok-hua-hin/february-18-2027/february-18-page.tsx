@@ -117,6 +117,7 @@ export function February18Page({ showTripHelper = false }: { showTripHelper?: bo
         spotsLeft={16}
         totalSpots={16}
         ContentComponent={TripSectionContentHuaHinFeb}
+        showTalkFirst
       />
 
       {/* Cross-link */}

@@ -8,8 +8,11 @@ import { Menu, X, Sparkles, BookOpen } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/logo';
 import { LanguageSwitcher } from '@/components/marketing/language-switcher';
 import { JAN_URL } from '@/components/marketing/january/jan-trip';
+import { useReserveHref } from '@/lib/hooks/use-reserve-href';
 
-const navigation = [
+type NavItem = { name: string; href: string; xlOnly?: boolean };
+
+const baseNavigation: NavItem[] = [
   { name: 'Home', href: '/' },
   { name: 'Trips', href: '/trips' },
   { name: 'Partners', href: '/partners' },
@@ -21,6 +24,11 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  // /reserve keeps partner credit and UTMs after hydration (see useReserveHref).
+  const reserveHref = useReserveHref();
+  // xlOnly: below 1280px the desktop bar has no room for a sixth link (same rule as
+  // Free Playbook). The mobile menu always shows it.
+  const navigation: NavItem[] = [...baseNavigation, { name: 'Book a call', href: reserveHref, xlOnly: true }];
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -33,7 +41,7 @@ export function Header() {
     if (href === '/') {
       return pathname === href;
     }
-    return pathname.startsWith(href);
+    return pathname.startsWith(href.split('?')[0]);
   };
 
   return (
@@ -75,7 +83,7 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${item.xlOnly ? 'hidden xl:inline-block' : ''} ${
                   isActive(item.href)
                     ? 'text-[#1D2D44] bg-[#F5E6D3]/50'
                     : 'text-[#1D2D44]/70 hover:text-[#1D2D44] hover:bg-[#F5E6D3]/30'
