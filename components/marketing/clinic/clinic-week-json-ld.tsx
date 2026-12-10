@@ -1,4 +1,6 @@
 // Clinic Week (Nov 2 to 5, 2026) has ended. No offers. Pages stay reachable.
+const CLINIC_WEEK_END_ISO = '2026-11-05T14:00:00+07:00';
+
 const clinicWeekJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -10,7 +12,7 @@ const clinicWeekJsonLd = {
         'Four pickleball sessions in Bangkok, November 2 to 5, 2026, with Coach Travis Rhea. This event has ended.',
       url: 'https://www.thepickleballpassport.org/clinics',
       startDate: '2026-11-02T11:00:00+07:00',
-      endDate: '2026-11-05T14:00:00+07:00',
+      endDate: CLINIC_WEEK_END_ISO,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: [
@@ -117,7 +119,17 @@ const clinicWeekJsonLd = {
   ],
 };
 
+// schema.org has no "completed" eventStatus (only EventScheduled, EventCancelled,
+// EventPostponed, EventRescheduled, EventMovedOnline), so once the week has ended the
+// Event blocks are not emitted at all rather than claiming EventScheduled.
+const CLINIC_WEEK_END = Date.parse(CLINIC_WEEK_END_ISO);
+
+export function hasClinicWeekEnded(now: number = Date.now()): boolean {
+  return now > CLINIC_WEEK_END;
+}
+
 export function ClinicWeekJsonLd() {
+  if (hasClinicWeekEnded()) return null;
   return (
     <script
       type="application/ld+json"
