@@ -41,7 +41,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: 'Where do you go?',
         answer: [
-          'Every trip starts in Bangkok, then continues to a second destination depending on the departure: Hua Hin, Chiang Mai, Phuket, or Pattaya for our Songkran edition.',
+          'Every trip starts in Bangkok, then continues to a second destination depending on the departure: Hua Hin, Chiang Mai, Phuket, or Pattaya.',
           'Bangkok for energy and street food. Hua Hin for the Gulf Coast. Chiang Mai for temples and nature. Phuket for islands and beaches.',
         ],
         link: { label: 'See all departures', href: '/trips' },

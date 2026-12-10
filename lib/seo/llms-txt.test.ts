@@ -30,10 +30,10 @@ describe('public/llms.txt', () => {
 });
 
 describe('liveDepartures', () => {
-  it('on Dec 10, 2026 lists January, May, August, September, November and December', () => {
+  it('on Dec 10, 2026 lists January, April, August, September, November and December', () => {
     expect(liveDepartures(new Date('2026-12-10T12:00:00+07:00')).map((d) => d.label)).toEqual([
       'January',
-      'May',
+      'April',
       'August',
       'September',
       'November',

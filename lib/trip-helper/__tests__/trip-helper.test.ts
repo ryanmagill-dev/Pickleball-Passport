@@ -221,7 +221,7 @@ describe('visitor copy', () => {
       'February 18 to 26, 2027',
       'March 18 to 26, 2027',
       'April 12 to 20, 2027',
-      'May 6 to 14, 2027',
+      'April 24 to May 2, 2027',
       'August 19 to 27, 2027',
       'September 16 to 24, 2027',
       'November 5 to 13, 2027',
@@ -231,6 +231,9 @@ describe('visitor copy', () => {
       expect(TRIP_HELPER_FACTS).toContain(date);
     }
     expect(TRIP_HELPER_FACTS).toContain('All levels welcome');
+    expect(TRIP_HELPER_FACTS).toContain('groups of 12 or more');
+    expect(TRIP_HELPER_FACTS).not.toContain('May 6');
+    expect(TRIP_HELPER_INSTRUCTIONS).toContain('Do not offer a May 2027 public departure');
     expect(TRIP_HELPER_FACTS.toLowerCase()).not.toContain('pickleball getaways');
   });
 });
@@ -268,6 +271,19 @@ describe('2027 adventure and price screening', () => {
     });
     expect(dubai.source).toBe('fallback');
     expect(dubai.answer.toLowerCase()).toContain('no price');
+  });
+
+  it('rejects a May 6 public-trip pitch', async () => {
+    const result = await answerTripQuestion({
+      question: 'Is the May 6 trip still on?',
+      model: 'reflection/beam-free',
+      generate: async () => ({
+        text: 'May 6 to 14, 2027 in Koh Chang is $7,000 per person. /reserve',
+      }),
+      wait: async () => {},
+    });
+    expect(result.source).toBe('fallback');
+    expect(result.answer).not.toContain('May 6 to 14');
   });
 });
 

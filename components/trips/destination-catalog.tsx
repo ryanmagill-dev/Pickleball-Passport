@@ -110,6 +110,18 @@ export function DestinationCatalog() {
               <DestinationCard key={destination.id} destination={destination} />
             ))}
         </div>
+        <div id="private-group-trips" className="mt-8 max-w-3xl rounded-2xl border border-[#B08D55]/15 bg-white p-5 sm:p-6">
+          <h3 className="font-serif text-xl font-bold text-[#1D2D44]">Private group trips</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#1D2D44]/80">
+            Vietnam, Dubai, and the Philippines are custom trips, built on request for groups of 12 or more. Tell us who is coming and when, and we will build it with you.
+          </p>
+          <Link
+            href="/reserve?trip=private-group"
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] px-5 py-3 text-sm font-bold text-[#0F1A2A] shadow-lg"
+          >
+            Request a private trip
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -42,7 +42,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/page.tsx',
     title: 'Upcoming Pickleball Trips | The Pickleball Passport',
     description:
-      'Six public 2027 pickleball trips are on the calendar, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, and Koh Chang. May is Koh Chang.',
+      'Six public 2027 trips are on the calendar, from $5,500. April 24 Koh Chang and September 16 Chiang Mai are $7,000 per person. Other open dates are $7,000 too.',
     canonical: 'https://www.thepickleballpassport.org/trips',
     image: 'trips',
   },
@@ -101,12 +101,12 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     image: 'trips',
   },
   {
-    path: '/trips/bangkok-koh-chang/may-6-2027',
-    source: 'app/(marketing)/trips/bangkok-koh-chang/may-6-2027/page.tsx',
-    title: 'Koh Chang, May 6 to 14, 2027 | The Pickleball Passport',
+    path: '/trips/bangkok-koh-chang/april-24-2027',
+    source: 'app/(marketing)/trips/bangkok-koh-chang/april-24-2027/page.tsx',
+    title: 'Koh Chang, Apr 24 to May 2, 2027 | The Pickleball Passport',
     description:
-      'May 6 to 14, 2027: two nights in Bangkok, then six nights on Koh Chang. Six covered courts at Koh Chang Sports Arena, steps from the beach. $7,000.',
-    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/may-6-2027',
+      'April 24 to May 2, 2027: two nights in Bangkok, then six on Koh Chang. Late April is the end of dry season. Six covered courts steps from the beach. $7,000.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/april-24-2027',
     image: 'trips',
   },
   {

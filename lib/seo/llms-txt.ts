@@ -1,5 +1,6 @@
 import { JAN_SPOTS_LEFT } from '@/components/marketing/january/jan-trip';
 import { INDEXABLE_PAGES } from '@/lib/seo/indexable-pages';
+import { departureIsoDates } from '@/lib/seo/trip-json-ld';
 import { publicDepartures, type PublicDeparture } from '@/lib/trips/catalog';
 
 /**
@@ -13,28 +14,10 @@ import { publicDepartures, type PublicDeparture } from '@/lib/trips/catalog';
 
 const SITE = 'https://www.thepickleballpassport.org';
 
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-/** "January 14 to 22, 2027" -> the last day of the trip, as a Date at the end of that day, Bangkok time. */
+/** Last day of the trip, at the end of that day, Bangkok time. */
 function departureEnd(longDate: string): Date {
-  const match = /^([A-Za-z]+) \d{1,2} to (\d{1,2}), (\d{4})$/.exec(longDate);
-  const month = match ? MONTHS.indexOf(match[1]) : -1;
-  if (!match || month < 0) throw new Error(`Cannot read the end date from "${longDate}"`);
-  const iso = `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[2].padStart(2, '0')}T23:59:59+07:00`;
-  return new Date(iso);
+  const { end } = departureIsoDates(longDate);
+  return new Date(`${end}T23:59:59+07:00`);
 }
 
 export function liveDepartures(now: Date): PublicDeparture[] {

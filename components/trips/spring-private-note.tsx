@@ -1,14 +1,14 @@
 import Link from 'next/link';
 
 /**
- * Sits where the paused Feb, Mar, and Apr 2027 departures were listed.
- * Copy is approved and must stay exactly these two lines.
+ * Sits where the paused Feb, Mar, and Apr 12 departures were listed.
+ * April 24 to May 2 is a public Koh Chang departure, so this note names the paused dates only.
  */
 export function SpringPrivateNote() {
   return (
     <div className="rounded-2xl border border-[#B08D55]/15 bg-white p-5 sm:p-6">
       <p className="text-sm leading-relaxed text-[#1D2D44]/80">
-        Spring 2027 is for private groups and partner events. Bring your club and we&apos;ll build the trip with you.
+        February, March, and April 12 to 20, 2027 are for private groups and partner events. Bring your club and we&apos;ll build the trip with you.
       </p>
       <Link
         href="/reserve"
