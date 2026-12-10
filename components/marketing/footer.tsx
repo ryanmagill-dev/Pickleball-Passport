@@ -18,7 +18,6 @@ const TikTokIcon = (props: LucideProps) => (
   </svg>
 );
 import { LogoIcon } from '@/components/ui/logo';
-import { JAN_URL } from '@/components/marketing/january/jan-trip';
 
 function FooterContactForm() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -85,11 +84,12 @@ const navigation = {
     { name: 'Best Time to Visit Thailand', href: '/best-time-to-visit-thailand-for-pickleball' },
     { name: 'Club & Coach Retreats', href: '/pickleball-club-retreats' },
     { name: 'FAQ', href: '/faq' },
-    { name: 'Apply Now', href: JAN_URL },
+    { name: 'Apply Now', href: '/apply' },
   ],
   company: [
     { name: 'About Us', href: '/about' },
     { name: 'Contact', href: '/contact' },
+    { name: 'Book a call', href: '/reserve' },
   ],
   legal: [
     { name: 'Privacy Policy', href: '/privacy' },
