@@ -8,6 +8,8 @@ import { DepartureProvider, FlagshipSections } from '@/components/trips/flagship
 import { BackgroundVideo } from '@/components/marketing/background-video';
 import { TripCostHelper } from '@/components/marketing/trip-cost-helper';
 import { departureByPath } from '@/lib/trips/catalog';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildTouristTripJsonLd } from '@/lib/seo/trip-json-ld';
 import {
   checkoutTarget,
   DEPARTURE_PAYMENT_LINKS,
@@ -46,30 +48,11 @@ export function FlagshipTripPage({ path, showTripHelper = false }: { path: strin
   const reserve = { href: reservePathForTrip(departure.slug), external: false } as const;
   const reserveHref = reserve.href;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'TouristTrip',
-    name: `${departure.route}, ${departure.longDate}`,
-    description: departure.summary,
-    url: `https://www.thepickleballpassport.org${departure.path}`,
-    touristType: 'Recreational pickleball players',
-    provider: {
-      '@type': 'Organization',
-      name: 'The Pickleball Passport',
-      url: 'https://www.thepickleballpassport.org',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: String(departure.priceUsd),
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-      url: `https://www.thepickleballpassport.org${departure.path}`,
-    },
-  };
+  const jsonLd = buildTouristTripJsonLd(departure);
 
   return (
     <DepartureProvider departure={departure}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <main className="min-h-screen bg-[#FDF8F3]">
         <section className="relative overflow-hidden py-16 text-white sm:py-20">
           {departure.media.kind === 'video' ? (
