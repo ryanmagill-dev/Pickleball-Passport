@@ -118,6 +118,7 @@ export function Header() {
               className="inline-flex items-center justify-center rounded-xl p-2.5 text-[#1D2D44] hover:bg-[#F5E6D3]/50 focus:outline-none focus:ring-2 focus:ring-[#B08D55] transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
@@ -129,8 +130,11 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile menu. inert while closed so its links are not focusable or announced
+            when the panel is collapsed (max-h-0 opacity-0). */}
         <div
+          id="mobile-menu"
+          inert={!mobileMenuOpen}
           className={`lg:hidden transition-all duration-300 ease-in-out ${
             mobileMenuOpen ? 'max-h-[85vh] opacity-100 overflow-y-auto' : 'max-h-0 opacity-0 overflow-hidden'
           }`}
