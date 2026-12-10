@@ -16,6 +16,10 @@ const ROOT = path.resolve(__dirname, '..')
 const REDIRECTS = new Set([
   '/how-it-works',
   '/trips/bangkok-hua-hin',
+  '/trips/bangkok-hua-hin/february-18-2027',
+  '/trips/vietnam/march-18-2027',
+  '/trips/bangkok-koh-chang/april-12-2027',
+  '/trips/bangkok-chiang-mai/may-6-2027',
   '/trips/thailand-8-day',
   '/trips/thailand',
   '/trips/bangkok-hua-hin-essential',

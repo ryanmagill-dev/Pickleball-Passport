@@ -25,7 +25,7 @@ export function HeroSection() {
             <span className="ml-2 text-lg font-medium text-white/75">per person</span>
           </p>
           <p className="mt-2 text-base text-white/85 sm:text-lg">
-            {JAN_SPOTS_LEFT} of {JAN_TOTAL_SPOTS} spots left. Paid in full.
+            {JAN_SPOTS_LEFT <= 0 ? 'Sold out.' : `${JAN_SPOTS_LEFT} of ${JAN_TOTAL_SPOTS} spots left.`} Paid in full.
           </p>
           <p className="mt-3 max-w-xl text-sm leading-snug text-white/85 sm:text-base">
             Includes four coached sessions, five-star hotels, and Elephant Nature Park.

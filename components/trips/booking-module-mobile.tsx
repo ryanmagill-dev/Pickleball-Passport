@@ -35,6 +35,7 @@ export function BookingModuleMobile({
 }: BookingModuleMobileProps) {
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
   const reserveHref = useReserveHref();
+  const soldOut = spotsLeft === 0;
 
   return (
     <>
@@ -58,12 +59,12 @@ export function BookingModuleMobile({
             )}
             {spotsLeft !== undefined && (
               <p className="text-xs font-semibold text-[#1D2D44]/60">
-                {spotsLeft === 0 ? 'Fully reserved' : `${spotsLeft} spaces available`}
+                {soldOut ? 'Sold out' : `${spotsLeft} spaces available`}
               </p>
             )}
           </div>
           <div className="flex gap-2 flex-shrink-0">
-            {hidePaymentPlan && fullLink ? (
+            {soldOut ? null : hidePaymentPlan && fullLink ? (
               <a
                 href={fullLink}
                 target="_blank"
@@ -120,7 +121,7 @@ export function BookingModuleMobile({
         )}
 
         {/* Expandable payment options */}
-        {showPaymentOptions && depositLink && fullLink && (
+        {!soldOut && showPaymentOptions && depositLink && fullLink && (
           <div className="px-4 pb-3 grid grid-cols-2 gap-2 border-t border-[#B08D55]/10 pt-3">
             <a
               href={depositLink}

@@ -76,7 +76,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
               <div className="flex flex-wrap gap-3">
                 <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-sm">
                   <Users className="h-4 w-4 text-[#B08D55]" />
-                  {JAN_SPOTS_LEFT} of {JAN_TOTAL_SPOTS} spaces remaining
+                  {JAN_SPOTS_LEFT <= 0 ? 'Sold out' : `${JAN_SPOTS_LEFT} of ${JAN_TOTAL_SPOTS} spaces remaining`}
                 </div>
                 <div className="flex items-center gap-2 bg-[#B08D55]/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-semibold">
                   <TreePalm className="h-4 w-4 text-[#B08D55]" />
@@ -95,15 +95,17 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
 
             {/* CTAs */}
             <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href={JANUARY_FULL_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all sm:w-auto"
-              >
-                Reserve Your Spot · $5,500
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {JAN_SPOTS_LEFT > 0 ? (
+                <a
+                  href={JANUARY_FULL_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all sm:w-auto"
+                >
+                  Reserve Your Spot · $5,500
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : null}
               <Link
                 href={reserveHref}
                 className="inline-flex w-full items-center justify-center rounded-xl border border-white/40 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20 sm:w-auto"
@@ -165,15 +167,17 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
           </div>
 
           <div className="mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <a
-              href={JANUARY_PHUKET_EXTENSION_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all"
-            >
-              Reserve the Phuket Extension · $2,088
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            {JAN_SPOTS_LEFT > 0 ? (
+              <a
+                href={JANUARY_PHUKET_EXTENSION_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] text-[#0F1A2A] font-bold text-sm shadow-lg shadow-[#B08D55]/30 hover:shadow-xl transition-all"
+              >
+                Reserve the Phuket Extension · $2,088
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            ) : null}
             <Link
               href={reserveHref}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#B08D55] hover:text-[#8D7144] transition-colors"
@@ -223,7 +227,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
         dates="Jan 14 to Jan 22, 2027"
         price={5500}
         hidePaymentPlan={true}
-        fullLink={JANUARY_FULL_LINK}
+        fullLink={JAN_SPOTS_LEFT > 0 ? JANUARY_FULL_LINK : undefined}
         spotsLeft={JAN_SPOTS_LEFT}
         totalSpots={JAN_TOTAL_SPOTS}
         showTalkFirst

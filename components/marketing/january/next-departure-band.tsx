@@ -14,7 +14,7 @@ export function NextDepartureBand() {
           </h2>
           <p className="mt-3 text-white/80">
             9 days, four coached sessions, five-star hotels, Elephant Nature Park. $5,500 per person, paid in full.
-            {' '}{JAN_SPOTS_LEFT} of {JAN_TOTAL_SPOTS} spots left.
+            {' '}{JAN_SPOTS_LEFT <= 0 ? 'Sold out.' : `${JAN_SPOTS_LEFT} of ${JAN_TOTAL_SPOTS} spots left.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

@@ -21,7 +21,7 @@ export const TRIP_HELPER_CTA = {
 export const TRIP_HELPER_SAFE_HREFS = [
   TRIP_HELPER_CTA.href,
   TRIP_CALCULATOR_PATH,
-  ...publicDepartures.map((departure) => departure.path),
+  ...publicDepartures.filter((departure) => !departure.paused).map((departure) => departure.path),
 ] as const;
 
 export const TRIP_HELPER_FACTS = tripHelperFacts();
@@ -51,7 +51,7 @@ export function tripHelperFallbackAnswer(kind: TripHelperFallbackKind): string {
 
 export const TRIP_HELPER_CARD_TITLE = 'Ask about a trip';
 export const TRIP_HELPER_CARD_BODY =
-  'Pricing and what the days include. January 14 to 22, 2027 is $5,500, paid in full. The other eight 2027 trips are $7,000 with a 25% deposit. All levels welcome.';
+  'Pricing and what the days include. January 14 to 22, 2027 is $5,500, paid in full, and it is sold out. The other public 2027 trips are $7,000 with a 25% deposit. All levels welcome.';
 export const TRIP_HELPER_COMPACT_LABEL = 'Ask about this trip';
 export const TRIP_HELPER_PLACEHOLDER = 'What are the main adventures on the trip?';
 export const TRIP_HELPER_SUBMIT_LABEL = 'Ask';

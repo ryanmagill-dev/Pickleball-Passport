@@ -215,7 +215,7 @@ export default function AboutPage() {
             Ready to Play the World?
           </h2>
           <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-white/75">
-            Our next trip is Bangkok and Chiang Mai, January 14 to 22, 2027. Nine days, four coached sessions, five-star hotels, and the two of us on the ground with you. {JAN_SPOTS_LEFT} of 16 spots left.
+            Our next trip is Bangkok and Chiang Mai, January 14 to 22, 2027. Nine days, four coached sessions, five-star hotels, and the two of us on the ground with you. {JAN_SPOTS_LEFT <= 0 ? 'Sold out.' : `${JAN_SPOTS_LEFT} of 16 spots left.`}
           </p>
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Button

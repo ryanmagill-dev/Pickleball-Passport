@@ -205,8 +205,30 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Paused spring 2027 departures. statusCode 302 is temporary.
+      // Next.js `permanent: false` sends 307, so the status is set explicitly.
       {
-        // Nov/Dec 2026 Hua Hin departures were cancelled; February is the live Hua Hin trip
+        source: '/trips/bangkok-hua-hin/february-18-2027',
+        destination: '/trips',
+        statusCode: 302,
+      },
+      {
+        source: '/trips/vietnam/march-18-2027',
+        destination: '/trips',
+        statusCode: 302,
+      },
+      {
+        source: '/trips/bangkok-koh-chang/april-12-2027',
+        destination: '/trips',
+        statusCode: 302,
+      },
+      {
+        source: '/trips/bangkok-chiang-mai/may-6-2027',
+        destination: '/trips/bangkok-koh-chang/may-6-2027',
+        statusCode: 302,
+      },
+      {
+        // Nov/Dec 2026 Hua Hin departures were cancelled. February now redirects to /trips.
         source: '/trips/bangkok-hua-hin',
         destination: '/trips/bangkok-hua-hin/february-18-2027',
         permanent: false,

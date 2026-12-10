@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { TripPills } from '@/components/marketing/trip-pills';
 import { JAN_SPOTS_LEFT, JAN_TOTAL_SPOTS } from '@/components/marketing/january/jan-trip';
-import { publicDepartures, type PublicDeparture } from '@/lib/trips/catalog';
+import { listedDepartures, type PublicDeparture } from '@/lib/trips/catalog';
 
 function cover(departure: PublicDeparture): { src: string; alt: string } {
   if (departure.media.kind === 'image') {
@@ -16,8 +16,10 @@ function FeaturedCard({ departure }: { departure: PublicDeparture }) {
   const image = cover(departure);
   const note = departure.paidInFull ? 'Paid in full' : '25% deposit';
   const spots =
-    departure.slug === 'jan-14-2027' && JAN_SPOTS_LEFT > 0
-      ? ` ${JAN_SPOTS_LEFT} of ${JAN_TOTAL_SPOTS} spots left.`
+    departure.slug === 'jan-14-2027'
+      ? JAN_SPOTS_LEFT > 0
+        ? ` ${JAN_SPOTS_LEFT} of ${JAN_TOTAL_SPOTS} spots left.`
+        : ' Sold out.'
       : '';
 
   return (
@@ -60,7 +62,7 @@ function FeaturedCard({ departure }: { departure: PublicDeparture }) {
 }
 
 export function FeaturedTrips() {
-  const featured = publicDepartures.filter((departure) => departure.featured);
+  const featured = listedDepartures().filter((departure) => departure.featured);
 
   return (
     <section className="border-b border-[#B08D55]/15 bg-[#FDF8F3] py-14 sm:py-20" aria-labelledby="featured-trips">
@@ -68,10 +70,9 @@ export function FeaturedTrips() {
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#B08D55]">Featured trips</p>
           <h2 id="featured-trips" className="mt-2 font-serif text-3xl font-bold text-[#1D2D44] sm:text-4xl">
-            Four departures to start with
+            January in Bangkok and Chiang Mai
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#1D2D44]/70">
-            January in Bangkok and Chiang Mai, February in Hua Hin, March in Vietnam, and April on Koh Chang.
             Every other 2027 date is one tap away.
           </p>
           <div className="mt-6">

@@ -40,6 +40,7 @@ export function BookingModule({
   interestOnly = false,
 }: BookingModuleProps) {
   const reserveHref = useReserveHref();
+  const soldOut = spotsLeft === 0;
 
   return (
     <div className="rounded-2xl shadow-xl shadow-[#1D2D44]/10 border border-[#B08D55]/10 bg-white overflow-hidden">
@@ -78,15 +79,12 @@ export function BookingModule({
         {!interestOnly && spotsLeft !== undefined && totalSpots !== undefined && (
           <div className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-semibold bg-[#1D2D44]/5 text-[#1D2D44] border border-[#1D2D44]/10">
             <Users className="w-4 h-4 text-[#B08D55]" />
-            {spotsLeft === 0
-              ? 'Fully Reserved'
-              : `${spotsLeft} of ${totalSpots} spaces available`
-            }
+            {soldOut ? 'Sold out' : `${spotsLeft} of ${totalSpots} spaces available`}
           </div>
         )}
 
-        {/* Payment buttons */}
-        {!interestOnly && (
+        {/* Payment buttons. A sold-out departure keeps the call link and does not sell a spot. */}
+        {!interestOnly && !soldOut && (
         <div className="space-y-3">
           {depositLink && fullLink ? (
             <div className="grid grid-cols-2 gap-2">

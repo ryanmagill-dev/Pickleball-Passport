@@ -114,7 +114,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "Can I just do the pickleball without the trip?",
         answer: [
-          'Clinic Week in Bangkok, November 2 to 5, 2026, has ended. Nine public 2027 trips are open, starting with January 14 to 22 in Bangkok and Chiang Mai. The full list is on the departure calendar.',
+          'Clinic Week in Bangkok, November 2 to 5, 2026, has ended. Six public 2027 trips are on the calendar, starting with January 14 to 22 in Bangkok and Chiang Mai. The full list is on the departure calendar.',
         ],
         link: { label: 'See the 2027 calendar', href: '/trips/calendar' },
       },
@@ -187,7 +187,7 @@ export const faqCategories: FAQCategory[] = [
         question: 'How do I pay?',
         answer: [
           'Each departure page has a secure payment link to reserve your spot. All prices are in USD.',
-          'The January 14 to 22, 2027 Bangkok and Chiang Mai trip is paid in full at booking, with no deposit. The other eight public 2027 trips can be booked with a 25% deposit.',
+          'The January 14 to 22, 2027 Bangkok and Chiang Mai trip is paid in full at booking, with no deposit, and it is sold out. The other public 2027 trips can be booked with a 25% deposit.',
           "Prefer to talk it through first? Schedule a call and we'll walk you through it.",
         ],
         link: { label: 'Schedule a call', href: '/reserve' },

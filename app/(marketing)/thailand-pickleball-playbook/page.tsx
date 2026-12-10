@@ -1046,33 +1046,13 @@ export default function ThailandPickleballPlaybookPage() {
             <div className="bg-white/5 rounded-2xl border border-[#B08D55]/30 p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full bg-[#B08D55]/20 text-[#CFB78D] text-xs font-bold uppercase tracking-wider mb-3">
-                  Feb 18 to 26, 2027 · Bangkok + Hua Hin
-                </span>
-                <h3 className="font-serif text-2xl font-bold text-white mb-2">
-                  February 2027: Bangkok and Hua Hin
-                </h3>
-                <p className="text-sm text-white/80 leading-relaxed mb-6">
-                  Clinic Week in November 2026 has ended. The February 18 to 26, 2027 trip is nine days in Bangkok and Hua Hin, with coached pickleball in both cities. $7,000 per person. A 25% deposit holds your place.
-                </p>
-              </div>
-              <Link
-                href="/trips/bangkok-hua-hin/february-18-2027"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white text-[#1D2D44] font-bold text-sm hover:bg-[#FDF8F3] transition-all"
-              >
-                See the February Trip
-              </Link>
-            </div>
-
-            <div className="bg-white/5 rounded-2xl border border-[#B08D55]/30 p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-[#B08D55]/20 text-[#CFB78D] text-xs font-bold uppercase tracking-wider mb-3">
                   Jan 14 to 22, 2027 · Bangkok + Chiang Mai
                 </span>
                 <h3 className="font-serif text-2xl font-bold text-white mb-2">
                   January 2027: 9 Days in Bangkok + Chiang Mai
                 </h3>
                 <p className="text-sm text-white/80 leading-relaxed mb-6">
-                  Want the whole week handled? The January 14 to 22, 2027 departure covers 8 nights in five-star riverside hotels, 4 coached sessions, the flight to Chiang Mai, private vans, and Elephant Nature Park for $5,500 per person. Add 3 nights on Bang Tao Beach in Phuket for $2,088. Six spots, paid in full at booking.
+                  Want the whole week handled? The January 14 to 22, 2027 departure covers 8 nights in five-star riverside hotels, 4 coached sessions, the flight to Chiang Mai, private vans, and Elephant Nature Park for $5,500 per person. Add 3 nights on Bang Tao Beach in Phuket for $2,088. Sold out. Paid in full at booking.
                 </p>
               </div>
               <Link

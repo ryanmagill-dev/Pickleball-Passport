@@ -6,8 +6,6 @@ import { MapPin, Clock, ArrowRight, Users, Globe, Package, Award } from 'lucide-
 import { ClinicsJanCta } from '@/components/marketing/january/clinics-jan-cta';
 import { JAN_PRICE, JAN_URL } from '@/components/marketing/january/jan-trip';
 
-const FEB_URL = '/trips/bangkok-hua-hin/february-18-2027';
-
 /* ─────────────────────── SCHEDULE ─────────────────────── */
 
 const bangkokSchedule = [
@@ -56,7 +54,7 @@ export default function ClinicsPage() {
                 Clinic Week has ended
               </h1>
               <p className="text-xl text-white mb-8 max-w-2xl">
-                November 2 to 5, 2026 is over. Nine public 2027 trips are open, starting with January 14 to 22 in Bangkok and Chiang Mai ({JAN_PRICE} per person, paid in full). The calendar also lists Hua Hin, Koh Chang, and Vietnam.
+                November 2 to 5, 2026 is over. Six public 2027 trips are on the calendar, starting with January 14 to 22 in Bangkok and Chiang Mai ({JAN_PRICE} per person, paid in full). Later dates include Hua Hin and Koh Chang.
               </p>
 
               <div className="flex flex-wrap gap-3 mb-10">
@@ -85,12 +83,6 @@ export default function ClinicsPage() {
                 >
                   See the January Trip
                   <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href={FEB_URL}
-                  className="inline-flex whitespace-nowrap items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/20 text-white font-semibold text-sm hover:bg-white/10 transition-all"
-                >
-                  See the February Trip
                 </Link>
               </div>
             </div>

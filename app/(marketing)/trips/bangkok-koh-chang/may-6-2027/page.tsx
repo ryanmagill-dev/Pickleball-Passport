@@ -3,8 +3,8 @@ import { FlagshipTripPage } from '@/components/trips/flagship-trip-page';
 import { metadataFor } from '@/lib/seo/indexable-pages';
 import { isTripHelperEnabled } from '@/lib/trip-helper/enabled';
 
-export const metadata: Metadata = metadataFor('/trips/bangkok-chiang-mai/may-6-2027');
+export const metadata: Metadata = metadataFor('/trips/bangkok-koh-chang/may-6-2027');
 
 export default function Page() {
-  return <FlagshipTripPage path="/trips/bangkok-chiang-mai/may-6-2027" showTripHelper={isTripHelperEnabled()} />;
+  return <FlagshipTripPage path="/trips/bangkok-koh-chang/may-6-2027" showTripHelper={isTripHelperEnabled()} />;
 }

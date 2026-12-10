@@ -46,8 +46,19 @@ function hasDisallowedPrice(text: string): boolean {
   return false;
 }
 
+function offersPausedSpringTrip(text: string): boolean {
+  const lower = text.toLowerCase();
+  const namesPaused = /february 18|feb 18|march 18|april 12/.test(lower);
+  if (!namesPaused) return false;
+  const sells = /\$|deposit|book|for sale|holds (your|the) place/.test(lower);
+  const declines = /not on the public|not for sale|paused|do not offer|private group/.test(lower);
+  return sells && !declines;
+}
+
 function misstatesKnownTrip(text: string): boolean {
   const lower = text.toLowerCase();
+  if (offersPausedSpringTrip(text)) return true;
+  if (/may 6/.test(lower) && /chiang mai/.test(lower)) return true;
   const mentionsJanuary = /january|jan 14/.test(lower);
   const mentionsFebruary = /february|feb 18/.test(lower);
   const has5500 = /5,?500/.test(text);

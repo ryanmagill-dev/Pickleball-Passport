@@ -93,16 +93,37 @@ describe('2027 public catalog', () => {
     );
   });
 
-  it('shows Dubai as coming soon and Philippines as private, inside the destination catalog', () => {
+  it('shows private destinations inside the catalog and keeps May on Koh Chang', () => {
     const dubai = catalogDestinations.find((destination) => destination.id === 'dubai');
     const philippines = catalogDestinations.find((destination) => destination.id === 'philippines');
-    expect(dubai?.status).toBe('coming-soon');
+    const vietnam = catalogDestinations.find((destination) => destination.id === 'vietnam');
+    const chiangMai = catalogDestinations.find((destination) => destination.id === 'chiang-mai');
+    const may = publicDepartures.find((departure) => departure.slug === 'chiang-mai-may-6-2027');
+    expect(dubai?.status).toBe('private');
+    expect(dubai?.statusLabel).toBe('Private / By Request');
     expect(dubai?.priceLabel).toBeNull();
-    expect(dubai?.href).toBe('/notify');
+    expect(dubai?.href).toBe('/reserve?trip=dubai');
     expect(philippines?.statusLabel).toBe('Private / By Request');
     expect(philippines?.priceLabel).toBeNull();
     expect(philippines?.href).toBe('/reserve?trip=philippines');
-    expect(catalogDestinations.flatMap((destination) => destination.departures)).toHaveLength(9);
+    expect(vietnam?.status).toBe('private');
+    expect(vietnam?.href).toBe('/reserve?trip=vietnam');
+    expect(vietnam?.departures).toHaveLength(0);
+    expect(catalogDestinations.find((destination) => destination.id === 'malaysia')).toBeUndefined();
+    expect(chiangMai?.status).toBe('private');
+    expect(chiangMai?.href).toBe('/reserve?trip=chiang-mai');
+    expect(may?.path).toBe('/trips/bangkok-koh-chang/may-6-2027');
+    expect(may?.destinationId).toBe('koh-chang');
+    expect(may?.route).toBe('Bangkok + Koh Chang');
+    expect(catalogDestinations.flatMap((destination) => destination.departures)).toHaveLength(6);
+    expect(catalogDestinations.find((destination) => destination.id === 'vietnam')?.departures).toHaveLength(0);
+    expect(publicDepartures.filter((departure) => departure.paused).map((departure) => departure.slug)).toEqual([
+      'feb-18-2027',
+      'vietnam-mar-18-2027',
+      'koh-chang-apr-12-2027',
+    ]);
+    expect(publicDepartures.find((departure) => departure.slug === 'chiang-mai-may-6-2027')?.paused).toBeFalsy();
+    expect(publicDepartures.find((departure) => departure.slug === 'jan-14-2027')?.paused).toBeFalsy();
   });
 });
 
@@ -223,5 +244,11 @@ describe('2027 FastPayDirect config', () => {
     expect(config).toContain("destination: '/trips/vietnam/march-18-2027'");
     expect(config).toContain("source: '/trips/bangkok-pattaya/songkran-april-2027'");
     expect(config).toContain("destination: '/trips/bangkok-koh-chang/april-12-2027'");
+    expect(config).toContain("source: '/trips/bangkok-hua-hin/february-18-2027'");
+    expect(config).toContain("source: '/trips/vietnam/march-18-2027'");
+    expect(config).toContain("source: '/trips/bangkok-koh-chang/april-12-2027'");
+    expect(config).toContain("source: '/trips/bangkok-chiang-mai/may-6-2027'");
+    expect(config).toContain("destination: '/trips/bangkok-koh-chang/may-6-2027'");
+    expect(config).toContain('statusCode: 302');
   });
 });

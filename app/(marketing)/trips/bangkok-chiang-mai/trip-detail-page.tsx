@@ -26,7 +26,6 @@ interface Departure {
 
 const departures: Departure[] = [
   { month: 'January 2027', price: 5500, season: 'High Season', status: 'open', phuket: true, dedicatedHref: '/trips/bangkok-chiang-mai/january-14-2027', note: 'Jan 14 to 22 confirmed' },
-  { month: 'May 2027', price: 7000, season: 'Open', status: 'open', dedicatedHref: '/trips/bangkok-chiang-mai/may-6-2027', note: 'May 6 to 14. No Phuket extension' },
   { month: 'September 2027', price: 7000, season: 'Open', status: 'open', dedicatedHref: '/trips/bangkok-chiang-mai/september-16-2027', note: 'Sep 16 to 24. No Phuket extension' },
 ];
 
@@ -177,11 +176,7 @@ export function BangkokChiangMaiPage() {
           <div className="mt-6 flex items-start gap-3 p-4 bg-[#FDF8F3] rounded-xl border border-[#B08D55]/10">
             <Leaf className="w-4 h-4 text-[#2D5A3D] flex-shrink-0 mt-0.5" />
             <p className="text-sm text-[#1D2D44]/60 leading-relaxed">
-              The next Chiang Mai trip is January 14 to 22, 2027, and it is the only date with a Phuket extension. May 6 to 14 and September 16 to 24 are also open, without that extension. We do not run Chiang Mai in February, March, or April because of regional air quality during the dry season. For February, see{' '}
-              <Link href="/trips/bangkok-hua-hin/february-18-2027" className="text-[#B08D55] hover:underline font-medium">
-                Bangkok and Hua Hin
-              </Link>
-              .
+              The next Chiang Mai trip is January 14 to 22, 2027, and it is the only date with a Phuket extension. September 16 to 24 is also open, without that extension. We do not run Chiang Mai in February, March, or April because of regional air quality during the dry season.
             </p>
           </div>
         </div>
@@ -194,25 +189,13 @@ export function BangkokChiangMaiPage() {
         dates="January 14 to 22, 2027"
         price={5500}
         hidePaymentPlan={true}
-        fullLink={JANUARY_FULL_LINK}
+        fullLink={JAN_SPOTS_LEFT > 0 ? JANUARY_FULL_LINK : undefined}
         spotsLeft={JAN_SPOTS_LEFT}
+        showTalkFirst={JAN_SPOTS_LEFT <= 0}
         totalSpots={16}
         ContentComponent={TripSectionContentChiangMai}
       />
 
-      {/* Cross-link to Hua Hin route */}
-      <section className="py-12 bg-[#0F1A2A]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-white/70 text-base mb-3">Prefer the coast? Bangkok and Hua Hin runs February 18 to 26, 2027, at $7,000 per person.</p>
-          <Link
-            href="/trips/bangkok-hua-hin/february-18-2027"
-            className="inline-flex items-center gap-2 text-[#B08D55] hover:text-[#CFB78D] font-semibold transition-colors"
-          >
-            See the February Trip
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
     </main>
   );
 }

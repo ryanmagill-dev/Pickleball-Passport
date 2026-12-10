@@ -42,7 +42,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/page.tsx',
     title: 'Upcoming Pickleball Trips | The Pickleball Passport',
     description:
-      'Nine public 2027 pickleball trips are open, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam. Dubai is coming soon.',
+      'Six public 2027 pickleball trips are on the calendar, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, and Koh Chang. May is Koh Chang.',
     canonical: 'https://www.thepickleballpassport.org/trips',
     image: 'trips',
   },
@@ -51,7 +51,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/calendar/layout.tsx',
     title: '2027 Pickleball Trip Calendar | The Pickleball Passport',
     description:
-      'All nine public 2027 departures, in date order. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam, from $5,500. Dubai stays on the waitlist.',
+      'Six public 2027 departures, listed in date order from January through December. Bangkok, Chiang Mai, Hua Hin, and Koh Chang, from $5,500 per person.',
     canonical: 'https://www.thepickleballpassport.org/trips/calendar',
     image: 'trips',
   },
@@ -101,13 +101,13 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     image: 'trips',
   },
   {
-    path: '/trips/bangkok-chiang-mai/may-6-2027',
-    source: 'app/(marketing)/trips/bangkok-chiang-mai/may-6-2027/page.tsx',
-    title: 'Chiang Mai, May 6 to 14, 2027 | The Pickleball Passport',
+    path: '/trips/bangkok-koh-chang/may-6-2027',
+    source: 'app/(marketing)/trips/bangkok-koh-chang/may-6-2027/page.tsx',
+    title: 'Koh Chang, May 6 to 14, 2027 | The Pickleball Passport',
     description:
-      'May 6 to 14, 2027: the classic Bangkok and Chiang Mai flagship, with coached pickleball in both cities. No Phuket extension. $7,000 per person.',
-    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-chiang-mai/may-6-2027',
-    image: 'chiangMai',
+      'May 6 to 14, 2027: two nights in Bangkok, then six nights on Koh Chang. Six covered courts at Koh Chang Sports Arena, steps from the beach. $7,000.',
+    canonical: 'https://www.thepickleballpassport.org/trips/bangkok-koh-chang/may-6-2027',
+    image: 'trips',
   },
   {
     path: '/trips/bangkok-hua-hin/august-19-2027',
@@ -150,7 +150,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/clinics/layout.tsx',
     title: 'Bangkok Clinic Week, Nov 2026 | The Pickleball Passport',
     description:
-      'Bangkok Clinic Week, November 2 to 5, 2026, has ended. Nine public 2027 trips are now open, starting January 14. See the full departure calendar.',
+      'Bangkok Clinic Week, November 2 to 5, 2026, has ended. Public 2027 trips are on the calendar, starting January 14 in Bangkok and Chiang Mai.',
     canonical: 'https://www.thepickleballpassport.org/clinics',
     image: CLINIC_IMAGE,
   },

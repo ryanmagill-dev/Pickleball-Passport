@@ -1,8 +1,9 @@
 /**
  * Public 2027 trip catalog.
- * January, February, March (Vietnam), and April (Koh Chang) stay featured.
- * Four-day shorts stay off this list. Dubai is waitlist only.
- * Philippines is private, with no partner names.
+ * January stays featured. February, March (Vietnam), and April (Koh Chang)
+ * stay in this list with paused: true so listings can hide them.
+ * May and later departures stay listed. Four-day shorts stay off this list.
+ * Dubai is waitlist only. Philippines is private, with no partner names.
  */
 
 import type { DepartureSlug } from '@/lib/trips/payment-links';
@@ -28,6 +29,8 @@ export type PublicDeparture = {
   privateRoomUsd: number;
   paidInFull: boolean;
   featured: boolean;
+  /** Hidden from public listings. The dated URL redirects to /trips. */
+  paused?: boolean;
   summary: string;
   rhythm: string;
   stay: string;
@@ -163,6 +166,7 @@ function kohChangFlagship(input: {
   longDate: string;
   season: string;
   featured?: boolean;
+  paused?: boolean;
 }): PublicDeparture {
   return {
     slug: input.slug,
@@ -181,6 +185,7 @@ function kohChangFlagship(input: {
     privateRoomUsd: 1200,
     paidInFull: false,
     featured: input.featured ?? false,
+    paused: input.paused,
     summary: `${input.longDate} starts with two nights in Bangkok, then six nights on Koh Chang. ${input.season} Koh Chang is a quieter Thai island, ranked #1 for beaches in National Geographic Travel's Southeast Asia island guide.`,
     rhythm:
       'Two nights of Bangkok, then a longer island stretch. Play and beach days alternate so the group is not on court every morning. All levels welcome.',
@@ -257,6 +262,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     privateRoomUsd: 900,
     paidInFull: false,
     featured: true,
+    paused: true,
     summary:
       'February 18 to 26, 2027 is four nights in Bangkok, then four nights on the Gulf in Hua Hin. Bluport in Hua Hin is outdoor.',
     rhythm:
@@ -292,6 +298,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     privateRoomUsd: 1200,
     paidInFull: false,
     featured: true,
+    paused: true,
     summary:
       'March 18 to 26, 2027 is 3 nights in Hanoi and 5 nights in Da Nang, with a Hoi An day trip. There is no Ha Long overnight. Court days and culture or wellness days alternate. Co-founders Jaron Shoptaugh and Ryan Magill plan the week.',
     rhythm:
@@ -326,14 +333,15 @@ export const publicDepartures: readonly PublicDeparture[] = [
     longDate: 'April 12 to 20, 2027',
     season: 'April on the island is quieter than the usual beach circuit.',
     featured: true,
+    paused: true,
   }),
-  chiangMaiFlagship({
+  kohChangFlagship({
     slug: 'chiang-mai-may-6-2027',
-    path: '/trips/bangkok-chiang-mai/may-6-2027',
+    path: '/trips/bangkok-koh-chang/may-6-2027',
     label: 'May',
     shortDate: 'May 6 to 14, 2027',
     longDate: 'May 6 to 14, 2027',
-    season: 'This is the late-spring Bangkok and Chiang Mai flagship.',
+    season: 'This is the late-spring departure on the island.',
   }),
   {
     slug: 'hua-hin-aug-19-2027',
@@ -398,6 +406,11 @@ export const publicDepartures: readonly PublicDeparture[] = [
   }),
 ];
 
+/** Departures that still appear on /trips, the calendar, the sitemap, and menus. */
+export function listedDepartures(): readonly PublicDeparture[] {
+  return publicDepartures.filter((departure) => !departure.paused);
+}
+
 export function departureBySlug(slug: string): PublicDeparture {
   const found = publicDepartures.find((departure) => departure.slug === slug);
   if (!found) throw new Error(`Unknown 2027 departure: ${slug}`);
@@ -427,7 +440,7 @@ export type CatalogDestination = {
 };
 
 function departuresFor(id: PublicDeparture['destinationId']): readonly PublicDeparture[] {
-  return publicDepartures.filter((departure) => departure.destinationId === id);
+  return listedDepartures().filter((departure) => departure.destinationId === id);
 }
 
 export const catalogDestinations: readonly CatalogDestination[] = [
@@ -435,15 +448,15 @@ export const catalogDestinations: readonly CatalogDestination[] = [
     id: 'chiang-mai',
     name: 'Bangkok + Chiang Mai',
     region: 'Thailand',
-    status: 'open',
-    statusLabel: 'Open',
+    status: 'private',
+    statusLabel: 'Private / By Request',
     lengthLabel: '9 days, 8 nights',
     groupLabel: 'Small group, 16 to 24',
     priceLabel: 'From $5,500 pp',
     summary: 'Bangkok, then the northern mountains. January is the only date with a Phuket extension.',
     imageSrc: '/images/posters/chiang-mai-pill-poster.jpg',
     imageAlt: 'Forested hills in Chiang Mai',
-    href: '/trips/bangkok-chiang-mai',
+    href: '/reserve?trip=chiang-mai',
     departures: departuresFor('chiang-mai'),
   },
   {
@@ -465,16 +478,16 @@ export const catalogDestinations: readonly CatalogDestination[] = [
     id: 'vietnam',
     name: 'Vietnam, Hanoi + Da Nang',
     region: 'Vietnam',
-    status: 'open',
-    statusLabel: 'Open',
-    lengthLabel: '9 days, 8 nights',
-    groupLabel: 'Small group, 16 to 24',
-    priceLabel: 'From $7,000 pp',
+    status: 'private',
+    statusLabel: 'Private / By Request',
+    lengthLabel: 'Private departure',
+    groupLabel: 'By request',
+    priceLabel: null,
     summary: '3 nights in Hanoi, 5 nights in Da Nang, and a Hoi An day trip. No Ha Long overnight.',
     imageSrc: VIETNAM_MEDIA.src,
     imageAlt: VIETNAM_MEDIA.alt,
-    href: '/trips/vietnam/march-18-2027',
-    departures: departuresFor('vietnam'),
+    href: '/reserve?trip=vietnam',
+    departures: [],
   },
   {
     id: 'koh-chang',
@@ -489,22 +502,22 @@ export const catalogDestinations: readonly CatalogDestination[] = [
       'Two nights in Bangkok, then six on a quieter island with 6 covered courts steps from the beach.',
     imageSrc: KOH_CHANG_MEDIA.src,
     imageAlt: KOH_CHANG_MEDIA.alt,
-    href: '/trips/bangkok-koh-chang/april-12-2027',
+    href: '/trips/bangkok-koh-chang/may-6-2027',
     departures: departuresFor('koh-chang'),
   },
   {
     id: 'dubai',
     name: 'Dubai',
     region: 'United Arab Emirates',
-    status: 'coming-soon',
-    statusLabel: 'Coming Soon',
-    lengthLabel: 'Dates to be announced',
-    groupLabel: 'Waitlist',
+    status: 'private',
+    statusLabel: 'Private / By Request',
+    lengthLabel: 'Private departure',
+    groupLabel: 'By request',
     priceLabel: null,
-    summary: 'A later 2027 departure. Join the waitlist. There is no price and no payment button yet.',
+    summary: 'A private group, arranged by request. Tell us the dates and the size of your group.',
     imageSrc: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80',
     imageAlt: 'The Dubai skyline at dusk',
-    href: '/notify',
+    href: '/reserve?trip=dubai',
     departures: [],
   },
   {
@@ -539,20 +552,21 @@ export function tripMenuSections(): TripMenuSection[] {
     {
       id: 'featured',
       label: 'Featured departures',
-      links: publicDepartures.filter((departure) => departure.featured).map(linkFor),
+      links: listedDepartures().filter((departure) => departure.featured).map(linkFor),
     },
     {
       id: 'upcoming',
       label: 'Upcoming 2027',
-      links: publicDepartures.filter((departure) => !departure.featured).map(linkFor),
+      links: listedDepartures().filter((departure) => !departure.featured).map(linkFor),
     },
     {
       id: 'more',
       label: 'Calendar and requests',
       links: [
         { href: '/trips', label: 'All trips', detail: 'Destination catalog' },
-        { href: '/trips/calendar', label: 'Full 2027 calendar', detail: 'All nine departures' },
-        { href: '/notify', label: 'Dubai', detail: 'Coming soon, waitlist' },
+        { href: '/trips/calendar', label: 'Full 2027 calendar', detail: 'Six public departures' },
+        { href: '/reserve?trip=vietnam', label: 'Vietnam', detail: 'Private / By Request' },
+        { href: '/reserve?trip=dubai', label: 'Dubai', detail: 'Private / By Request' },
         { href: '/reserve?trip=philippines', label: 'Philippines', detail: 'Private / By Request' },
       ],
     },
