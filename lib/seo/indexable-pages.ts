@@ -187,7 +187,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     title: 'Contact Our Thailand Team | The Pickleball Passport',
     description:
       'Questions about a pickleball trip to Thailand? Email hello@thepickleballpassport.org or call +1 512-564-8522. The Bangkok-based team will help.',
-    canonical: 'https://thepickleballpassport.org/contact',
+    canonical: 'https://www.thepickleballpassport.org/contact',
     image: 'trips',
   },
   {
@@ -196,7 +196,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     title: 'Apply for a Thailand Trip | The Pickleball Passport',
     description:
       'Apply for a pickleball trip to Thailand. Tell us who is traveling and which departure you want. The team follows up with dates and next steps.',
-    canonical: 'https://thepickleballpassport.org/apply',
+    canonical: 'https://www.thepickleballpassport.org/apply',
     image: 'trips',
   },
   {
@@ -205,7 +205,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     title: 'Our Pickleball Trip Partners | The Pickleball Passport',
     description:
       'Meet the creators, pros, and personalities who partner with The Pickleball Passport to bring pickleball travel in Thailand to their communities.',
-    canonical: 'https://thepickleballpassport.org/partners',
+    canonical: 'https://www.thepickleballpassport.org/partners',
     image: 'trips',
   },
   {
@@ -214,7 +214,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     title: 'Thailand Partner Program | The Pickleball Passport',
     description:
       'Apply to partner with The Pickleball Passport. Share Thailand pickleball trips with your community and earn rewards when your guests book a trip.',
-    canonical: 'https://thepickleballpassport.org/partner/signup',
+    canonical: 'https://www.thepickleballpassport.org/partner/signup',
     image: 'trips',
   },
   {
@@ -286,7 +286,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     title: 'Privacy Policy for Guests | The Pickleball Passport',
     description:
       'How The Pickleball Passport collects, uses, and protects guest data, including cookies, third-party services, and your GDPR and CCPA rights.',
-    canonical: 'https://thepickleballpassport.org/privacy',
+    canonical: 'https://www.thepickleballpassport.org/privacy',
     image: 'trips',
   },
   {

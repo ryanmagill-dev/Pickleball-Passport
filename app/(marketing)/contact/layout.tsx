@@ -20,13 +20,13 @@ export default function ContactLayout({
             name: 'Contact The Pickleball Passport',
             description:
               'Contact page for The Pickleball Passport - pickleball travel packages in Thailand',
-            url: 'https://thepickleballpassport.org/contact',
+            url: 'https://www.thepickleballpassport.org/contact',
             mainEntity: {
               '@type': 'Organization',
               name: 'The Pickleball Passport',
-              url: 'https://thepickleballpassport.org',
+              url: 'https://www.thepickleballpassport.org',
               email: 'hello@thepickleballpassport.org',
-              telephone: '+1-555-123-4567',
+              telephone: '+1-512-564-8522',
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Bangkok',
@@ -34,7 +34,7 @@ export default function ContactLayout({
               },
               contactPoint: {
                 '@type': 'ContactPoint',
-                telephone: '+1-555-123-4567',
+                telephone: '+1-512-564-8522',
                 contactType: 'Customer Service',
                 email: 'hello@thepickleballpassport.org',
                 availableLanguage: ['English'],
