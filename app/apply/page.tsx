@@ -34,10 +34,12 @@ function ApplyContent() {
       {/* GHL Form */}
       <section className="py-12 sm:py-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-[#B08D55]/10 shadow-lg overflow-hidden">
+          {/* form_embed.js sizes this form to 850px after load. Reserve that height up front
+              so the trip links and footer do not jump (lab CLS 0.586 mobile / 0.996 desktop). */}
+          <div className="bg-white rounded-2xl border border-[#B08D55]/10 shadow-lg overflow-hidden min-h-[850px]">
             <iframe
               src="https://api.leadconnectorhq.com/widget/form/DOYQ7o4C8pR6V0hSLxcm"
-              style={{ width: '100%', height: '724px', border: 'none', borderRadius: '3px' }}
+              style={{ width: '100%', height: '850px', border: 'none', borderRadius: '3px' }}
               id="inline-apply-DOYQ7o4C8pR6V0hSLxcm"
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
@@ -47,7 +49,7 @@ function ApplyContent() {
               data-deactivation-type="neverDeactivate"
               data-deactivation-value=""
               data-form-name="Website: Apply"
-              data-height="724"
+              data-height="850"
               data-layout-iframe-id="inline-apply-DOYQ7o4C8pR6V0hSLxcm"
               data-form-id="DOYQ7o4C8pR6V0hSLxcm"
               title="Website: Apply"
