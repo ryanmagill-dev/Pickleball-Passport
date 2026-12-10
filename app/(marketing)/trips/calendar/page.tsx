@@ -87,7 +87,7 @@ export default function CalendarPage() {
 
         <div className="mt-8 rounded-2xl border border-[#B08D55]/15 bg-white p-5 text-sm leading-relaxed text-[#1D2D44]/70">
           <p>
-            Vietnam, Dubai, the Philippines, and Malaysia are private, by request.{' '}
+            Vietnam, Dubai, and the Philippines are private, by request.{' '}
             <Link href="/reserve?trip=vietnam" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
               Vietnam
             </Link>
@@ -98,10 +98,6 @@ export default function CalendarPage() {
             ,{' '}
             <Link href="/reserve?trip=philippines" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
               Philippines
-            </Link>
-            ,{' '}
-            <Link href="/reserve?trip=malaysia" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
-              Malaysia
             </Link>
             .
           </p>

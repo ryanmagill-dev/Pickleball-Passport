@@ -535,21 +535,6 @@ export const catalogDestinations: readonly CatalogDestination[] = [
     href: '/reserve?trip=philippines',
     departures: [],
   },
-  {
-    id: 'malaysia',
-    name: 'Malaysia',
-    region: 'Malaysia',
-    status: 'private',
-    statusLabel: 'Private / By Request',
-    lengthLabel: 'Private departure',
-    groupLabel: 'By request',
-    priceLabel: null,
-    summary: 'A private group, arranged by request. Tell us the dates and the size of your group.',
-    imageSrc: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80',
-    imageAlt: 'Kuala Lumpur',
-    href: '/reserve?trip=malaysia',
-    departures: [],
-  },
 ];
 
 export type TripMenuLink = { href: string; label: string; detail: string };
@@ -583,7 +568,6 @@ export function tripMenuSections(): TripMenuSection[] {
         { href: '/reserve?trip=vietnam', label: 'Vietnam', detail: 'Private / By Request' },
         { href: '/reserve?trip=dubai', label: 'Dubai', detail: 'Private / By Request' },
         { href: '/reserve?trip=philippines', label: 'Philippines', detail: 'Private / By Request' },
-        { href: '/reserve?trip=malaysia', label: 'Malaysia', detail: 'Private / By Request' },
       ],
     },
   ];

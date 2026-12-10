@@ -100,7 +100,7 @@ export function DestinationCatalog() {
           <h2 className="font-serif text-3xl font-bold text-[#1D2D44] sm:text-4xl">Choose a place, then a date</h2>
           <p className="mt-3 text-base leading-relaxed text-[#1D2D44]/65">
             Six flagship departures are on the calendar. January is $5,500 per person, paid in full. The other dates
-            are $7,000 per person, with a 25% deposit. Vietnam, Dubai, the Philippines, and Malaysia are private, by request.
+            are $7,000 per person, with a 25% deposit. Vietnam, Dubai, and the Philippines are private, by request.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">

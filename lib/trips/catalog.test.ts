@@ -97,7 +97,6 @@ describe('2027 public catalog', () => {
     const dubai = catalogDestinations.find((destination) => destination.id === 'dubai');
     const philippines = catalogDestinations.find((destination) => destination.id === 'philippines');
     const vietnam = catalogDestinations.find((destination) => destination.id === 'vietnam');
-    const malaysia = catalogDestinations.find((destination) => destination.id === 'malaysia');
     const chiangMai = catalogDestinations.find((destination) => destination.id === 'chiang-mai');
     const may = publicDepartures.find((departure) => departure.slug === 'chiang-mai-may-6-2027');
     expect(dubai?.status).toBe('private');
@@ -110,9 +109,7 @@ describe('2027 public catalog', () => {
     expect(vietnam?.status).toBe('private');
     expect(vietnam?.href).toBe('/reserve?trip=vietnam');
     expect(vietnam?.departures).toHaveLength(0);
-    expect(malaysia?.statusLabel).toBe('Private / By Request');
-    expect(malaysia?.href).toBe('/reserve?trip=malaysia');
-    expect(malaysia?.priceLabel).toBeNull();
+    expect(catalogDestinations.find((destination) => destination.id === 'malaysia')).toBeUndefined();
     expect(chiangMai?.status).toBe('private');
     expect(chiangMai?.href).toBe('/reserve?trip=chiang-mai');
     expect(may?.path).toBe('/trips/bangkok-koh-chang/may-6-2027');
