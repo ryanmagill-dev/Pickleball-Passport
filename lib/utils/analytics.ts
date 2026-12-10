@@ -348,7 +348,10 @@ class AnalyticsTracker {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(input),
+      // The tRPC server uses the superjson transformer, so a non-batched POST body must be
+      // wrapped as { json: input }. A bare object arrives as undefined input and the
+      // procedure answers 400 "expected object, received undefined".
+      body: JSON.stringify({ json: input }),
     });
 
     if (!response.ok) {
