@@ -26,7 +26,7 @@ const NICK = `?utm_source=nick-casey&utm_medium=partner&utm_campaign=feb-2027`;
 const GOOGLE = `?utm_source=google&utm_medium=cpc&utm_campaign=brand`;
 const PAY = 'https://link.fastpaydirect.com/payment-link/6aed7fe318be8d04a49bdae4';
 const FORM = 'https://api.leadconnectorhq.com/widget/form/DOYQ7o4C8pR6V0hSLxcm';
-const CALENDAR = 'https://api.leadconnectorhq.com/widget/bookings/tpp-discoverycall';
+const CALENDAR = 'https://api.leadconnectorhq.com/widget/booking/5JHLzph9khXm1b4GdY93';
 
 function jarFrom(state: ReturnType<typeof applyVisit>): AttributionJar {
   return {
@@ -76,7 +76,7 @@ describe('partner attribution cookies', () => {
       'ref=riley-palmer&partner_ref=riley-palmer&utm_campaign=jan-2027&ft_source=riley-palmer&ft_campaign=jan-2027&unrelated=1'
     );
     const url = new URL(src);
-    expect(url.pathname).toBe('/widget/bookings/tpp-discoverycall');
+    expect(url.pathname).toBe('/widget/booking/5JHLzph9khXm1b4GdY93');
     expect(url.searchParams.get('ref')).toBe('riley-palmer');
     expect(url.searchParams.get('partner_ref')).toBe('riley-palmer');
     expect(url.searchParams.get('utm_campaign')).toBe('jan-2027');

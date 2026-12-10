@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
 
 const PAY = 'https://link.fastpaydirect.com/payment-link/6aed7fe318be8d04a49bdae4';
 const FORM = 'https://api.leadconnectorhq.com/widget/form/DOYQ7o4C8pR6V0hSLxcm';
-const CALENDAR = 'https://api.leadconnectorhq.com/widget/bookings/tpp-discoverycall';
+const CALENDAR = 'https://api.leadconnectorhq.com/widget/booking/5JHLzph9khXm1b4GdY93';
 
 function clearCookies() {
   document.cookie.split(';').forEach((part) => {
