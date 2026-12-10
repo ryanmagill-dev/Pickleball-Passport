@@ -1,9 +1,9 @@
 /**
  * Public 2027 trip catalog.
- * January stays featured. February, March (Vietnam), and April (Koh Chang)
+ * January stays featured. February, March (Vietnam), and April 12 (Koh Chang)
  * stay in this list with paused: true so listings can hide them.
- * May and later departures stay listed. Four-day shorts stay off this list.
- * Dubai is waitlist only. Philippines is private, with no partner names.
+ * April 24 and later departures stay listed. Four-day shorts stay off this list.
+ * Dubai and the Philippines are private, with no partner names.
  */
 
 import type { DepartureSlug } from '@/lib/trips/payment-links';
@@ -336,12 +336,12 @@ export const publicDepartures: readonly PublicDeparture[] = [
     paused: true,
   }),
   kohChangFlagship({
-    slug: 'chiang-mai-may-6-2027',
-    path: '/trips/bangkok-koh-chang/may-6-2027',
-    label: 'May',
-    shortDate: 'May 6 to 14, 2027',
-    longDate: 'May 6 to 14, 2027',
-    season: 'This is the late-spring departure on the island.',
+    slug: 'koh-chang-apr-24-2027',
+    path: '/trips/bangkok-koh-chang/april-24-2027',
+    label: 'April',
+    shortDate: 'Apr 24 to May 2, 2027',
+    longDate: 'April 24 to May 2, 2027',
+    season: 'Late April is the end of dry season on the island.',
   }),
   {
     slug: 'hua-hin-aug-19-2027',
@@ -448,15 +448,15 @@ export const catalogDestinations: readonly CatalogDestination[] = [
     id: 'chiang-mai',
     name: 'Bangkok + Chiang Mai',
     region: 'Thailand',
-    status: 'private',
-    statusLabel: 'Private / By Request',
+    status: 'open',
+    statusLabel: 'Open',
     lengthLabel: '9 days, 8 nights',
     groupLabel: 'Small group, 16 to 24',
     priceLabel: 'From $5,500 pp',
     summary: 'Bangkok, then the northern mountains. January is the only date with a Phuket extension.',
     imageSrc: '/images/posters/chiang-mai-pill-poster.jpg',
     imageAlt: 'Forested hills in Chiang Mai',
-    href: '/reserve?trip=chiang-mai',
+    href: '/trips/bangkok-chiang-mai',
     departures: departuresFor('chiang-mai'),
   },
   {
@@ -502,7 +502,7 @@ export const catalogDestinations: readonly CatalogDestination[] = [
       'Two nights in Bangkok, then six on a quieter island with 6 covered courts steps from the beach.',
     imageSrc: KOH_CHANG_MEDIA.src,
     imageAlt: KOH_CHANG_MEDIA.alt,
-    href: '/trips/bangkok-koh-chang/may-6-2027',
+    href: '/trips/bangkok-koh-chang/april-24-2027',
     departures: departuresFor('koh-chang'),
   },
   {

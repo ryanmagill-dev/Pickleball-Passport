@@ -223,8 +223,13 @@ const nextConfig: NextConfig = {
         statusCode: 302,
       },
       {
+        source: '/trips/bangkok-koh-chang/may-6-2027',
+        destination: '/trips/bangkok-koh-chang/april-24-2027',
+        statusCode: 302,
+      },
+      {
         source: '/trips/bangkok-chiang-mai/may-6-2027',
-        destination: '/trips/bangkok-koh-chang/may-6-2027',
+        destination: '/trips/bangkok-koh-chang/april-24-2027',
         statusCode: 302,
       },
       {

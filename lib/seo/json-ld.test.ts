@@ -22,10 +22,14 @@ describe('departureIsoDates', () => {
 
 describe('buildTouristTripJsonLd', () => {
   it('matches the catalog price, dates and url for every listed departure', () => {
-    const may = listedDepartures().find((departure) => departure.slug === 'chiang-mai-may-6-2027');
-    expect(may?.route).toBe('Bangkok + Koh Chang');
-    expect(may && buildTouristTripJsonLd(may).name).toBe(
-      'Bangkok + Koh Chang Pickleball Trip, May 6 to 14, 2027',
+    const april = listedDepartures().find((departure) => departure.slug === 'koh-chang-apr-24-2027');
+    expect(april?.route).toBe('Bangkok + Koh Chang');
+    expect(departureIsoDates('April 24 to May 2, 2027')).toEqual({
+      start: '2027-04-24',
+      end: '2027-05-02',
+    });
+    expect(april && buildTouristTripJsonLd(april).name).toBe(
+      'Bangkok + Koh Chang Pickleball Trip, April 24 to May 2, 2027',
     );
     for (const departure of publicDepartures.filter((item) => item.paused)) {
       expect(listedDepartures().some((item) => item.slug === departure.slug)).toBe(false);
@@ -59,5 +63,10 @@ describe('buildFaqPageJsonLd', () => {
       expect(question.name).toBe(faqs[index].question);
       expect(question.acceptedAnswer.text).toBe(faqs[index].answer.join(' '));
     });
+    const where = faqs.find((faq) => faq.question === 'Where do you go?');
+    expect(where?.answer.join(' ')).not.toMatch(/songkran/i);
+    expect(ld.mainEntity.find((question) => question.name === 'Where do you go?')?.acceptedAnswer.text).not.toMatch(
+      /songkran/i,
+    );
   });
 });

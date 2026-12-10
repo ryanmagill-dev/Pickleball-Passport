@@ -58,7 +58,9 @@ function offersPausedSpringTrip(text: string): boolean {
 function misstatesKnownTrip(text: string): boolean {
   const lower = text.toLowerCase();
   if (offersPausedSpringTrip(text)) return true;
-  if (/may 6/.test(lower) && /chiang mai/.test(lower)) return true;
+  if (/may 6/.test(lower) && !/not on the public|not for sale|paused|do not offer|no longer|no public/.test(lower)) {
+    return true;
+  }
   const mentionsJanuary = /january|jan 14/.test(lower);
   const mentionsFebruary = /february|feb 18/.test(lower);
   const has5500 = /5,?500/.test(text);
@@ -77,7 +79,7 @@ function misstatesKnownTrip(text: string): boolean {
   if (offersClinicWeek) return true;
 
   const mentionsNewFlagship =
-    /vietnam|hanoi|da nang|koh chang|march 18|april 12|may 6|august 19|september 16|november 5|december 9/.test(
+    /vietnam|hanoi|da nang|koh chang|march 18|april 12|april 24|august 19|september 16|november 5|december 9/.test(
       lower
     );
   if (mentionsNewFlagship && has5500 && !has7000) return true;

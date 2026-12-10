@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { JAN_SPOTS_LEFT, JAN_URL } from './jan-trip';
 
-// January stays $5,500 per person, paid in full. Months from February 2027 are $7,000.
+// January stays $5,500 per person, paid in full. The other public 2027 trips are $7,000.
 export function CalendarJanRow() {
   return (
     <div>

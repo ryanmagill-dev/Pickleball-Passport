@@ -23,16 +23,32 @@ const MONTHS = [
 
 /**
  * "January 14 to 22, 2027" -> { start: "2027-01-14", end: "2027-01-22" }.
- * Every public departure starts and ends in one month. Throws on any other shape,
- * so a new date format fails the unit test instead of shipping a wrong date.
+ * "April 24 to May 2, 2027" -> { start: "2027-04-24", end: "2027-05-02" }.
+ * Months must be full names. Throws on any other shape, so a new date format
+ * fails the unit test instead of shipping a wrong date.
  */
 export function departureIsoDates(longDate: string): { start: string; end: string } {
-  const match = /^([A-Za-z]+) (\d{1,2}) to (\d{1,2}), (\d{4})$/.exec(longDate);
-  const month = match ? MONTHS.indexOf(match[1]) : -1;
-  if (!match || month < 0) throw new Error(`Cannot read departure dates from "${longDate}"`);
   const pad = (n: number | string) => String(n).padStart(2, '0');
-  const day = (d: string) => `${match[4]}-${pad(month + 1)}-${pad(d)}`;
-  return { start: day(match[2]), end: day(match[3]) };
+  const sameMonth = /^([A-Za-z]+) (\d{1,2}) to (\d{1,2}), (\d{4})$/.exec(longDate);
+  if (sameMonth) {
+    const month = MONTHS.indexOf(sameMonth[1]);
+    if (month < 0) throw new Error(`Cannot read departure dates from "${longDate}"`);
+    const day = (d: string) => `${sameMonth[4]}-${pad(month + 1)}-${pad(d)}`;
+    return { start: day(sameMonth[2]), end: day(sameMonth[3]) };
+  }
+
+  const crossMonth = /^([A-Za-z]+) (\d{1,2}) to ([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(longDate);
+  if (crossMonth) {
+    const startMonth = MONTHS.indexOf(crossMonth[1]);
+    const endMonth = MONTHS.indexOf(crossMonth[3]);
+    if (startMonth < 0 || endMonth < 0) throw new Error(`Cannot read departure dates from "${longDate}"`);
+    return {
+      start: `${crossMonth[5]}-${pad(startMonth + 1)}-${pad(crossMonth[2])}`,
+      end: `${crossMonth[5]}-${pad(endMonth + 1)}-${pad(crossMonth[4])}`,
+    };
+  }
+
+  throw new Error(`Cannot read departure dates from "${longDate}"`);
 }
 
 function imageKeyFor(departure: PublicDeparture): ShareImageKey {
