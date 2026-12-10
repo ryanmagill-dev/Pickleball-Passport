@@ -99,14 +99,16 @@ export function DestinationCatalog() {
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#B08D55]">2027 destinations</p>
           <h2 className="font-serif text-3xl font-bold text-[#1D2D44] sm:text-4xl">Choose a place, then a date</h2>
           <p className="mt-3 text-base leading-relaxed text-[#1D2D44]/65">
-            Nine flagship departures are open. January is $5,500 per person, paid in full. The other dates are $7,000
-            per person, with a 25% deposit. Dubai is coming soon. Philippines is a private group.
+            Six flagship departures are on the calendar. January is $5,500 per person, paid in full. The other dates
+            are $7,000 per person, with a 25% deposit. Dubai is coming soon. Philippines is a private group.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {catalogDestinations.map((destination) => (
-            <DestinationCard key={destination.id} destination={destination} />
-          ))}
+          {catalogDestinations
+            .filter((destination) => destination.departures.length > 0 || destination.status !== 'open')
+            .map((destination) => (
+              <DestinationCard key={destination.id} destination={destination} />
+            ))}
         </div>
       </div>
     </section>

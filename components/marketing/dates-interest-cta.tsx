@@ -1,7 +1,4 @@
 import Link from 'next/link';
-import { JAN_URL } from '@/components/marketing/january/jan-trip';
-
-const FEB_URL = '/trips/bangkok-hua-hin/february-18-2027';
 
 export function DatesInterestCta({
   tone = 'light',
@@ -10,9 +7,6 @@ export function DatesInterestCta({
   tone?: 'light' | 'dark';
   compact?: boolean;
 }) {
-  const muted = tone === 'dark' ? 'text-white/80' : 'text-[#1D2D44]/70';
-  const link = tone === 'dark' ? 'text-[#CFB78D] hover:text-white' : 'text-[#B08D55] hover:text-[#8D7144]';
-
   if (compact) {
     return (
       <div className="flex items-center justify-between gap-3">
@@ -38,16 +32,6 @@ export function DatesInterestCta({
       >
         Join the interest list
       </Link>
-      <p className={`text-sm ${muted}`}>
-        Or see a trip you can book now.{' '}
-        <Link href={JAN_URL} className={`font-semibold underline underline-offset-2 ${link}`}>
-          January 14 to 22
-        </Link>
-        {' or '}
-        <Link href={FEB_URL} className={`font-semibold underline underline-offset-2 ${link}`}>
-          February 18 to 26
-        </Link>
-      </p>
     </div>
   );
 }

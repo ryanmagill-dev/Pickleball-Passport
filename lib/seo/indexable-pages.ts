@@ -42,7 +42,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/page.tsx',
     title: 'Upcoming Pickleball Trips | The Pickleball Passport',
     description:
-      'Nine public 2027 pickleball trips are open, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam. Dubai is coming soon.',
+      'Six public 2027 pickleball trips are on the calendar, from $5,500 per person. Bangkok, Chiang Mai, Hua Hin, and Koh Chang. Dubai is coming soon.',
     canonical: 'https://www.thepickleballpassport.org/trips',
     image: 'trips',
   },
@@ -51,7 +51,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/trips/calendar/layout.tsx',
     title: '2027 Pickleball Trip Calendar | The Pickleball Passport',
     description:
-      'All nine public 2027 departures, in date order. Bangkok, Chiang Mai, Hua Hin, Koh Chang, and Vietnam, from $5,500. Dubai stays on the waitlist.',
+      'Six public 2027 departures, listed in date order from January through December. Bangkok, Chiang Mai, Hua Hin, and Koh Chang, from $5,500 per person.',
     canonical: 'https://www.thepickleballpassport.org/trips/calendar',
     image: 'trips',
   },
@@ -150,7 +150,7 @@ export const INDEXABLE_PAGES: IndexablePage[] = [
     source: 'app/(marketing)/clinics/layout.tsx',
     title: 'Bangkok Clinic Week, Nov 2026 | The Pickleball Passport',
     description:
-      'Bangkok Clinic Week, November 2 to 5, 2026, has ended. Nine public 2027 trips are now open, starting January 14. See the full departure calendar.',
+      'Bangkok Clinic Week, November 2 to 5, 2026, has ended. Public 2027 trips are on the calendar, starting January 14 in Bangkok and Chiang Mai.',
     canonical: 'https://www.thepickleballpassport.org/clinics',
     image: CLINIC_IMAGE,
   },

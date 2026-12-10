@@ -75,7 +75,6 @@ function FooterContactForm() {
 const navigation = {
   explore: [
     { name: 'January 2027 Trip', href: '/trips/bangkok-chiang-mai/january-14-2027' },
-    { name: 'February 2027 Trip', href: '/trips/bangkok-hua-hin/february-18-2027' },
     { name: 'Trips', href: '/trips' },
     { name: '2027 Calendar', href: '/trips/calendar' },
     { name: 'Free Thailand Playbook', href: '/thailand-pickleball-playbook' },

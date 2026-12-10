@@ -273,11 +273,11 @@ export default function ThailandPickleballCalculatorPage() {
                   The 2027 lineup
                 </h3>
                 <p className="text-sm text-[#1D2D44]/75 leading-relaxed mb-4">
-                  Clinic Week in November 2026 has ended. Nine public trips are open, from January through December.
+                  Clinic Week in November 2026 has ended. Six public trips are on the calendar, from January through December.
                 </p>
                 <ul className="space-y-2 text-xs text-[#1D2D44]/75 mb-6">
                   <li>• January 14 to 22, 2027: $5,500 per person, paid in full</li>
-                  <li>• The other eight 2027 departures: $7,000 per person, with a 25% deposit</li>
+                  <li>• The other public 2027 departures: $7,000 per person, with a 25% deposit</li>
                 </ul>
               </div>
               <Link

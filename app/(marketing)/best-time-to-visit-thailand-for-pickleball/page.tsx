@@ -472,21 +472,15 @@ export default function BestTimeToVisitThailandPickleballPage() {
             Join Us in Thailand During Peak Pickleball Season
           </h2>
           <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Clinic Week in November 2026 has ended. Nine public 2027 trips are open, from $5,500. January 14 to 22 is Bangkok and Chiang Mai. The calendar also lists Hua Hin, Koh Chang, and Vietnam.
+            Clinic Week in November 2026 has ended. Six public 2027 trips are on the calendar, from $5,500. January 14 to 22 is Bangkok and Chiang Mai. Later dates include Hua Hin and Koh Chang.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <Link
-              href="/trips/bangkok-hua-hin/february-18-2027"
+              href="/trips"
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] hover:from-[#8D7144] hover:to-[#B08D55] text-[#0F1A2A] font-bold text-sm sm:text-base shadow-xl shadow-[#B08D55]/25 transition-all"
             >
-              See the February Trip
-            </Link>
-            <Link
-              href="/trips"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl border border-[#CFB78D]/50 bg-white/5 hover:bg-white/15 text-[#CFB78D] font-bold text-sm sm:text-base transition-all"
-            >
-              View Jan &amp; Feb 2027 Flagship Trips
+              All trips
             </Link>
             <Link
               href="/trips/bangkok-chiang-mai/january-14-2027"

@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/trips/calendar`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/trips/bangkok-chiang-mai`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/trips/bangkok-chiang-mai/january-14-2027`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/trips/bangkok-hua-hin/february-18-2027`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/clinics`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/reserve`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/thailand-pickleball-playbook`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
@@ -37,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // page cannot be left out of the sitemap again.
   const listed = new Set(pages.map((page) => page.url))
   const departures: MetadataRoute.Sitemap = publicDepartures
+    .filter((departure) => !departure.paused)
     .map((departure) => `${baseUrl}${departure.path}`)
     .filter((url) => !listed.has(url))
     .map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 }))

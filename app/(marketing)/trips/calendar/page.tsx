@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { JAN_SPOTS_LEFT } from '@/components/marketing/january/jan-trip';
-import { publicDepartures, type PublicDeparture } from '@/lib/trips/catalog';
+import { SpringPrivateNote } from '@/components/trips/spring-private-note';
+import { listedDepartures, type PublicDeparture } from '@/lib/trips/catalog';
 
 function CalendarRow({ departure }: { departure: PublicDeparture }) {
   const isJanuary = departure.slug === 'jan-14-2027';
@@ -20,6 +21,10 @@ function CalendarRow({ departure }: { departure: PublicDeparture }) {
           {isJanuary && JAN_SPOTS_LEFT > 0 ? (
             <span className="rounded-full bg-[#B08D55]/15 px-2 py-0.5 text-xs font-semibold text-[#8D7144]">
               {JAN_SPOTS_LEFT} spots left
+            </span>
+          ) : isJanuary ? (
+            <span className="rounded-full bg-[#B08D55]/15 px-2 py-0.5 text-xs font-semibold text-[#8D7144]">
+              Sold out
             </span>
           ) : null}
         </div>
@@ -60,7 +65,7 @@ export default function CalendarPage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#B08D55]">All Dates</p>
           <h1 className="mb-3 font-serif text-4xl font-bold text-white sm:text-5xl">2027 Departure Calendar</h1>
           <p className="max-w-2xl text-base text-white/70">
-            Nine public departures, January through December. January is $5,500 per person, paid in full. Every other
+            Six public departures, January through December. January is $5,500 per person, paid in full. Every other
             date is $7,000 per person, with a 25% deposit.
           </p>
           <Link
@@ -73,8 +78,11 @@ export default function CalendarPage() {
       </section>
 
       <div className="mx-auto max-w-5xl space-y-4 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        {publicDepartures.map((departure) => (
-          <CalendarRow key={departure.slug} departure={departure} />
+        {listedDepartures().map((departure) => (
+          <div key={departure.slug} className="space-y-4">
+            <CalendarRow departure={departure} />
+            {departure.slug === 'jan-14-2027' ? <SpringPrivateNote /> : null}
+          </div>
         ))}
 
         <div className="mt-8 rounded-2xl border border-[#B08D55]/15 bg-white p-5 text-sm leading-relaxed text-[#1D2D44]/70">

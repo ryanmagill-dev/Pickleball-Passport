@@ -236,7 +236,7 @@ describe('visitor copy', () => {
 });
 
 describe('2027 adventure and price screening', () => {
-  it('keeps a Vietnam adventure answer that uses the published price', async () => {
+  it('does not keep a March Vietnam sales answer', async () => {
     const result = await answerTripQuestion({
       question: 'What are the main adventures on the March trip?',
       model: 'reflection/beam-free',
@@ -245,10 +245,9 @@ describe('2027 adventure and price screening', () => {
       }),
       wait: async () => {},
     });
-    expect(result.source).toBe('ai');
-    expect(result.answer).toContain('Hoi An');
-    expect(result.answer).toContain('$7,000');
-    expect(result.answer).toContain('$1,200');
+    expect(result.source).toBe('fallback');
+    expect(result.answer.toLowerCase()).not.toContain('hoi an');
+    expect(result.answer).toContain('not on the public calendar');
   });
 
   it('rejects a March Phuket sales pitch and a made-up Dubai price', async () => {

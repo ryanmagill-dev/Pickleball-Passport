@@ -1,8 +1,9 @@
 /**
  * Public 2027 trip catalog.
- * January, February, March (Vietnam), and April (Koh Chang) stay featured.
- * Four-day shorts stay off this list. Dubai is waitlist only.
- * Philippines is private, with no partner names.
+ * January stays featured. February, March (Vietnam), and April (Koh Chang)
+ * stay in this list with paused: true so listings can hide them.
+ * May and later departures stay listed. Four-day shorts stay off this list.
+ * Dubai is waitlist only. Philippines is private, with no partner names.
  */
 
 import type { DepartureSlug } from '@/lib/trips/payment-links';
@@ -28,6 +29,8 @@ export type PublicDeparture = {
   privateRoomUsd: number;
   paidInFull: boolean;
   featured: boolean;
+  /** Hidden from public listings. The dated URL redirects to /trips. */
+  paused?: boolean;
   summary: string;
   rhythm: string;
   stay: string;
@@ -163,6 +166,7 @@ function kohChangFlagship(input: {
   longDate: string;
   season: string;
   featured?: boolean;
+  paused?: boolean;
 }): PublicDeparture {
   return {
     slug: input.slug,
@@ -181,6 +185,7 @@ function kohChangFlagship(input: {
     privateRoomUsd: 1200,
     paidInFull: false,
     featured: input.featured ?? false,
+    paused: input.paused,
     summary: `${input.longDate} starts with two nights in Bangkok, then six nights on Koh Chang. ${input.season} Koh Chang is a quieter Thai island, ranked #1 for beaches in National Geographic Travel's Southeast Asia island guide.`,
     rhythm:
       'Two nights of Bangkok, then a longer island stretch. Play and beach days alternate so the group is not on court every morning. All levels welcome.',
@@ -257,6 +262,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     privateRoomUsd: 900,
     paidInFull: false,
     featured: true,
+    paused: true,
     summary:
       'February 18 to 26, 2027 is four nights in Bangkok, then four nights on the Gulf in Hua Hin. Bluport in Hua Hin is outdoor.',
     rhythm:
@@ -292,6 +298,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     privateRoomUsd: 1200,
     paidInFull: false,
     featured: true,
+    paused: true,
     summary:
       'March 18 to 26, 2027 is 3 nights in Hanoi and 5 nights in Da Nang, with a Hoi An day trip. There is no Ha Long overnight. Court days and culture or wellness days alternate. Co-founders Jaron Shoptaugh and Ryan Magill plan the week.',
     rhythm:
@@ -326,6 +333,7 @@ export const publicDepartures: readonly PublicDeparture[] = [
     longDate: 'April 12 to 20, 2027',
     season: 'April on the island is quieter than the usual beach circuit.',
     featured: true,
+    paused: true,
   }),
   chiangMaiFlagship({
     slug: 'chiang-mai-may-6-2027',
@@ -398,6 +406,11 @@ export const publicDepartures: readonly PublicDeparture[] = [
   }),
 ];
 
+/** Departures that still appear on /trips, the calendar, the sitemap, and menus. */
+export function listedDepartures(): readonly PublicDeparture[] {
+  return publicDepartures.filter((departure) => !departure.paused);
+}
+
 export function departureBySlug(slug: string): PublicDeparture {
   const found = publicDepartures.find((departure) => departure.slug === slug);
   if (!found) throw new Error(`Unknown 2027 departure: ${slug}`);
@@ -427,7 +440,7 @@ export type CatalogDestination = {
 };
 
 function departuresFor(id: PublicDeparture['destinationId']): readonly PublicDeparture[] {
-  return publicDepartures.filter((departure) => departure.destinationId === id);
+  return listedDepartures().filter((departure) => departure.destinationId === id);
 }
 
 export const catalogDestinations: readonly CatalogDestination[] = [
@@ -539,19 +552,19 @@ export function tripMenuSections(): TripMenuSection[] {
     {
       id: 'featured',
       label: 'Featured departures',
-      links: publicDepartures.filter((departure) => departure.featured).map(linkFor),
+      links: listedDepartures().filter((departure) => departure.featured).map(linkFor),
     },
     {
       id: 'upcoming',
       label: 'Upcoming 2027',
-      links: publicDepartures.filter((departure) => !departure.featured).map(linkFor),
+      links: listedDepartures().filter((departure) => !departure.featured).map(linkFor),
     },
     {
       id: 'more',
       label: 'Calendar and requests',
       links: [
         { href: '/trips', label: 'All trips', detail: 'Destination catalog' },
-        { href: '/trips/calendar', label: 'Full 2027 calendar', detail: 'All nine departures' },
+        { href: '/trips/calendar', label: 'Full 2027 calendar', detail: 'Six public departures' },
         { href: '/notify', label: 'Dubai', detail: 'Coming soon, waitlist' },
         { href: '/reserve?trip=philippines', label: 'Philippines', detail: 'Private / By Request' },
       ],

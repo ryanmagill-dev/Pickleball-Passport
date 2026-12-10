@@ -3,6 +3,7 @@ import { January14Page } from './january-14-page';
 import { metadataFor } from '@/lib/seo/indexable-pages';
 import { absoluteShareUrl } from '@/lib/seo/share-image';
 import { isTripHelperEnabled } from '@/lib/trip-helper/enabled';
+import { JAN_SPOTS_LEFT } from '@/components/marketing/january/jan-trip';
 
 const janTripJsonLd = {
   '@context': 'https://schema.org',
@@ -22,7 +23,7 @@ const janTripJsonLd = {
     '@type': 'Offer',
     price: '5500',
     priceCurrency: 'USD',
-    availability: 'https://schema.org/LimitedAvailability',
+    availability: JAN_SPOTS_LEFT <= 0 ? 'https://schema.org/SoldOut' : 'https://schema.org/LimitedAvailability',
     url: 'https://www.thepickleballpassport.org/trips/bangkok-chiang-mai/january-14-2027',
   },
 };

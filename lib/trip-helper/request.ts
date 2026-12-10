@@ -6,7 +6,7 @@ import {
 
 const ALLOWED_PAGE_PATHS = new Set<string>([
   TRIP_CALCULATOR_PATH,
-  ...publicDepartures.map((departure) => departure.path),
+  ...publicDepartures.filter((departure) => !departure.paused).map((departure) => departure.path),
 ]);
 
 export type ParsedTripHelperRequest =

@@ -102,7 +102,15 @@ describe('2027 public catalog', () => {
     expect(philippines?.statusLabel).toBe('Private / By Request');
     expect(philippines?.priceLabel).toBeNull();
     expect(philippines?.href).toBe('/reserve?trip=philippines');
-    expect(catalogDestinations.flatMap((destination) => destination.departures)).toHaveLength(9);
+    expect(catalogDestinations.flatMap((destination) => destination.departures)).toHaveLength(6);
+    expect(catalogDestinations.find((destination) => destination.id === 'vietnam')?.departures).toHaveLength(0);
+    expect(publicDepartures.filter((departure) => departure.paused).map((departure) => departure.slug)).toEqual([
+      'feb-18-2027',
+      'vietnam-mar-18-2027',
+      'koh-chang-apr-12-2027',
+    ]);
+    expect(publicDepartures.find((departure) => departure.slug === 'chiang-mai-may-6-2027')?.paused).toBeFalsy();
+    expect(publicDepartures.find((departure) => departure.slug === 'jan-14-2027')?.paused).toBeFalsy();
   });
 });
 
@@ -223,5 +231,9 @@ describe('2027 FastPayDirect config', () => {
     expect(config).toContain("destination: '/trips/vietnam/march-18-2027'");
     expect(config).toContain("source: '/trips/bangkok-pattaya/songkran-april-2027'");
     expect(config).toContain("destination: '/trips/bangkok-koh-chang/april-12-2027'");
+    expect(config).toContain("source: '/trips/bangkok-hua-hin/february-18-2027'");
+    expect(config).toContain("source: '/trips/vietnam/march-18-2027'");
+    expect(config).toContain("source: '/trips/bangkok-koh-chang/april-12-2027'");
+    expect(config).toContain('statusCode: 302');
   });
 });

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { publicDepartures } from '@/lib/trips/catalog';
+import { listedDepartures } from '@/lib/trips/catalog';
 
 type Props = {
   /** Slug of the departure this page is showing, or "all" on the trips index. */
@@ -9,7 +9,7 @@ type Props = {
 export function TripPills({ active }: Props) {
   const items = [
     { id: 'all', label: 'All trips', href: '/trips', detail: 'All trips, every 2027 departure' },
-    ...publicDepartures.map((departure) => ({
+    ...listedDepartures().map((departure) => ({
       id: departure.slug,
       label: departure.label,
       href: departure.path,
