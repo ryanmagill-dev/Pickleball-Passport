@@ -66,7 +66,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'The Pickleball Passport',
-    url: 'https://thepickleballpassport.org',
+    url: 'https://www.thepickleballpassport.org',
     image: absoluteShareUrl('homepage'),
     logo: 'https://www.thepickleballpassport.org/logo.png',
     description: 'Premier wellness and pickleball travel experiences in Thailand.',

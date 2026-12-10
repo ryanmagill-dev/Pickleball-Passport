@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
+import { publicDepartures } from '@/lib/trips/catalog'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.thepickleballpassport.org'
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/trips`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/trips/calendar`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
@@ -26,5 +27,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/testimonials`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/apply`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/newsletter`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/refund-policy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
   ]
+
+  // Every bookable 2027 departure comes from the trip catalog, so a new departure
+  // page cannot be left out of the sitemap again.
+  const listed = new Set(pages.map((page) => page.url))
+  const departures: MetadataRoute.Sitemap = publicDepartures
+    .map((departure) => `${baseUrl}${departure.path}`)
+    .filter((url) => !listed.has(url))
+    .map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 }))
+
+  return [...pages, ...departures]
 }
