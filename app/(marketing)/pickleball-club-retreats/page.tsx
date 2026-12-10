@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFor } from "@/lib/seo/indexable-pages";
+import { absoluteShareUrl } from "@/lib/seo/share-image";
 
 export const metadata: Metadata = {
   ...metadataFor("/pickleball-club-retreats"),
@@ -154,6 +155,7 @@ export default function PickleballClubRetreatsPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: absoluteShareUrl("trips"),
     headline:
       "How Pickleball Clubs & Coaches Run Destination Trips to Thailand (2026 B2B Guide)",
     description:

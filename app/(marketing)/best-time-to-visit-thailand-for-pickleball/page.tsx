@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFor } from "@/lib/seo/indexable-pages";
+import { absoluteShareUrl } from "@/lib/seo/share-image";
 
 export const metadata: Metadata = {
   ...metadataFor("/best-time-to-visit-thailand-for-pickleball"),
@@ -174,6 +175,7 @@ export default function BestTimeToVisitThailandPickleballPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: absoluteShareUrl("trips"),
     headline:
       "Best Time to Visit Thailand for Pickleball (2026 Month-by-Month Weather, Heat & City Guide)",
     description:

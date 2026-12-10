@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFor } from "@/lib/seo/indexable-pages";
+import { absoluteShareUrl } from "@/lib/seo/share-image";
 
 export const metadata: Metadata = {
   ...metadataFor("/bangkok-pickleball-courts"),
@@ -119,6 +120,7 @@ export default function BangkokPickleballCourtsPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: absoluteShareUrl("trips"),
     headline:
       "Where to Play Pickleball in Bangkok (2026 Local Guide): Indoor Courts, BTS Access, Reclub & Open Play",
     description:

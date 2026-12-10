@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { metadataFor } from "@/lib/seo/indexable-pages";
 import { BackgroundVideo } from "@/components/marketing/background-video";
+import { absoluteShareUrl } from "@/lib/seo/share-image";
 
 // Self-hosted copy of the V2 playbook (public/thailand-pickleball-playbook-2026.pdf).
 // Not exported: Next.js only allows its own named exports from page files.
@@ -333,6 +334,7 @@ export default function ThailandPickleballPlaybookPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    image: absoluteShareUrl("trips"),
     headline:
       "The Thailand Pickleball Playbook 2026: Find the Right Games, Handle the Heat & Explore Properly",
     description:
