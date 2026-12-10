@@ -223,6 +223,11 @@ const nextConfig: NextConfig = {
         statusCode: 302,
       },
       {
+        source: '/trips/bangkok-chiang-mai/may-6-2027',
+        destination: '/trips/bangkok-koh-chang/may-6-2027',
+        statusCode: 302,
+      },
+      {
         // Nov/Dec 2026 Hua Hin departures were cancelled. February now redirects to /trips.
         source: '/trips/bangkok-hua-hin',
         destination: '/trips/bangkok-hua-hin/february-18-2027',

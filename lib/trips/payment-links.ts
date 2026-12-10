@@ -76,7 +76,7 @@ export const DEPARTURE_PAYMENT_LINKS = {
     privateRoom: 'https://link.fastpaydirect.com/payment-link/6b0c47de21a48a3872d2a463',
   },
 
-  // May 6 to 14, Bangkok + Chiang Mai
+  // May 6 to 14, Bangkok + Koh Chang. Same checkout URLs as the previous May departure.
   // trip product 6b0bd991bfe3475417820b9d
   // full 6b0bd9c3bb1defbf4646569c
   // deposit 6b0bd9c4b6793528b23e0ae4

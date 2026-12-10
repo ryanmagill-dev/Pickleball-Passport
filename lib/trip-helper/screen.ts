@@ -58,6 +58,7 @@ function offersPausedSpringTrip(text: string): boolean {
 function misstatesKnownTrip(text: string): boolean {
   const lower = text.toLowerCase();
   if (offersPausedSpringTrip(text)) return true;
+  if (/may 6/.test(lower) && /chiang mai/.test(lower)) return true;
   const mentionsJanuary = /january|jan 14/.test(lower);
   const mentionsFebruary = /february|feb 18/.test(lower);
   const has5500 = /5,?500/.test(text);

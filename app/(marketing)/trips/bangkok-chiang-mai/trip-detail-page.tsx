@@ -26,7 +26,6 @@ interface Departure {
 
 const departures: Departure[] = [
   { month: 'January 2027', price: 5500, season: 'High Season', status: 'open', phuket: true, dedicatedHref: '/trips/bangkok-chiang-mai/january-14-2027', note: 'Jan 14 to 22 confirmed' },
-  { month: 'May 2027', price: 7000, season: 'Open', status: 'open', dedicatedHref: '/trips/bangkok-chiang-mai/may-6-2027', note: 'May 6 to 14. No Phuket extension' },
   { month: 'September 2027', price: 7000, season: 'Open', status: 'open', dedicatedHref: '/trips/bangkok-chiang-mai/september-16-2027', note: 'Sep 16 to 24. No Phuket extension' },
 ];
 
@@ -177,7 +176,7 @@ export function BangkokChiangMaiPage() {
           <div className="mt-6 flex items-start gap-3 p-4 bg-[#FDF8F3] rounded-xl border border-[#B08D55]/10">
             <Leaf className="w-4 h-4 text-[#2D5A3D] flex-shrink-0 mt-0.5" />
             <p className="text-sm text-[#1D2D44]/60 leading-relaxed">
-              The next Chiang Mai trip is January 14 to 22, 2027, and it is the only date with a Phuket extension. May 6 to 14 and September 16 to 24 are also open, without that extension. We do not run Chiang Mai in February, March, or April because of regional air quality during the dry season.
+              The next Chiang Mai trip is January 14 to 22, 2027, and it is the only date with a Phuket extension. September 16 to 24 is also open, without that extension. We do not run Chiang Mai in February, March, or April because of regional air quality during the dry season.
             </p>
           </div>
         </div>

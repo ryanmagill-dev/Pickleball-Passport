@@ -31,7 +31,7 @@ export function tripHelperFacts(): string {
     .map((departure) => `${departure.longDate} (${departure.route}, ${departure.priceLabel})`)
     .join('; ');
 
-  return `Six public 2027 trips: ${dates}. January 14 to 22 is $5,500 per person, paid in full, and it is sold out, with a $1,750 private room and the only Phuket extension at $2,088 ($450 private room). The other public trips are $7,000 per person, with a 25% deposit of $1,750 that is non-refundable but transferable to another trip or person, a $5,250 balance due within 90 days of departure, and a $1,200 private room. Each flagship includes 10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players, plus cultural and wellness experiences. All levels welcome. Where a baht figure is shown, 33 THB = $1 USD. Dubai is coming soon and has no price. Philippines is private, by request. ${PAUSED_NOTE} The calendar is at /trips/calendar.`;
+  return `Six public 2027 trips: ${dates}. January 14 to 22 is $5,500 per person, paid in full, and it is sold out, with a $1,750 private room and the only Phuket extension at $2,088 ($450 private room). The other public trips are $7,000 per person, with a 25% deposit of $1,750 that is non-refundable but transferable to another trip or person, a $5,250 balance due within 90 days of departure, and a $1,200 private room. May 6 to 14 is Bangkok and Koh Chang, not Chiang Mai. Each flagship includes 10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players, plus cultural and wellness experiences. All levels welcome. Where a baht figure is shown, 33 THB = $1 USD. Vietnam, Dubai, the Philippines, and Malaysia are private, by request, and have no price. ${PAUSED_NOTE} The calendar is at /trips/calendar.`;
 }
 
 export function tripHelperInstructions(): string {
@@ -49,8 +49,8 @@ ${lines}
 - If a current public trip is not the January trip, the price is $7,000 per person with a 25% deposit of $1,750 and a $5,250 balance due within 90 days of departure. Deposits are non-refundable, but transferable to another trip or person. Every public $7,000 departure has a $1,200 private room. Do not invent extra dates or cities.
 - ${PAUSED_NOTE} Point private-group questions to /reserve.
 - Clinic Week, November 2 to 5, 2026, has ended and is not for sale. Do not offer past dates.
-- Dubai in late 2027 is coming soon. It has no price and no payment link. Point people to /notify.
-- Philippines is private, by request, at /reserve?trip=philippines. Do not name a partner and do not give it a price.
+- May 6 to 14, 2027 is Bangkok and Koh Chang, not Chiang Mai. Do not describe that date as Chiang Mai.
+- Vietnam, Dubai, the Philippines, and Malaysia are private, by request, and have no price. Vietnam is /reserve?trip=vietnam. Dubai is /reserve?trip=dubai. Philippines is /reserve?trip=philippines. Malaysia is /reserve?trip=malaysia. Do not name a partner and do not give them a price.
 - Do not offer 4-day trips, a March or August Bangkok short trip, or an October Sriracha trip. They are not on the public calendar.
 
 Court time on every live 2027 departure is 10 to 12 hours of coached pickleball instruction, open gameplay, and mixers with local players, plus cultural and wellness experiences. All levels welcome.

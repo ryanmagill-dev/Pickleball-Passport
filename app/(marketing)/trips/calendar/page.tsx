@@ -87,13 +87,21 @@ export default function CalendarPage() {
 
         <div className="mt-8 rounded-2xl border border-[#B08D55]/15 bg-white p-5 text-sm leading-relaxed text-[#1D2D44]/70">
           <p>
-            Dubai is coming soon, with no price yet.{' '}
-            <Link href="/notify" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
-              Join the waitlist
+            Vietnam, Dubai, the Philippines, and Malaysia are private, by request.{' '}
+            <Link href="/reserve?trip=vietnam" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
+              Vietnam
             </Link>
-            . Philippines is private, by request.{' '}
+            ,{' '}
+            <Link href="/reserve?trip=dubai" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
+              Dubai
+            </Link>
+            ,{' '}
             <Link href="/reserve?trip=philippines" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
-              Ask about a private group
+              Philippines
+            </Link>
+            ,{' '}
+            <Link href="/reserve?trip=malaysia" className="font-semibold text-[#B08D55] hover:text-[#8D7144]">
+              Malaysia
             </Link>
             .
           </p>
