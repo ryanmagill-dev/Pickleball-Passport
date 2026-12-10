@@ -24,6 +24,7 @@
     "test:e2e:debug": "playwright test --debug",
     "test:e2e:report": "playwright show-report",
     "check:metadata": "tsx scripts/check-unique-metadata.ts",
+    "generate:llms": "tsx scripts/generate-llms-txt.ts",
     "digest:dry-run": "tsx scripts/site-digest-dry-run.ts"
   },
   "dependencies": {
