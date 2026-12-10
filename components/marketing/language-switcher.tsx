@@ -88,7 +88,7 @@ export function LanguageSwitcher() {
       <button
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-[#1D2D44]/70 hover:text-[#1D2D44] hover:bg-[#F5E6D3]/30 transition-all"
-        aria-label="Change language"
+        aria-label={`Change language, ${current.short}`}
         aria-expanded={open}
       >
         <Globe className="w-4 h-4 shrink-0" />

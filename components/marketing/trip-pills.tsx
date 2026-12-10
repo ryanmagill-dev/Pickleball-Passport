@@ -8,7 +8,7 @@ type Props = {
 
 export function TripPills({ active }: Props) {
   const items = [
-    { id: 'all', label: 'All trips', href: '/trips', detail: 'Every 2027 departure' },
+    { id: 'all', label: 'All trips', href: '/trips', detail: 'All trips, every 2027 departure' },
     ...publicDepartures.map((departure) => ({
       id: departure.slug,
       label: departure.label,

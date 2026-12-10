@@ -141,7 +141,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
         </span>
 
         {/* Name */}
-        <h3 className="text-2xl font-serif font-bold text-[#1D2D44] leading-tight">{partner.name}</h3>
+        <h2 className="text-2xl font-serif font-bold text-[#1D2D44] leading-tight">{partner.name}</h2>
         <p className="text-xs text-[#1D2D44]/40 mb-4 leading-snug">{partner.credentialLine}</p>
 
         {/* Bio */}

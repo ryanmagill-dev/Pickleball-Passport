@@ -35,7 +35,7 @@ export function HeroSection() {
             <Button
               size="lg"
               asChild
-              className="rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] px-8 py-6 text-lg font-bold text-[#1D2D44] shadow-xl shadow-[#B08D55]/30 transition-all hover:from-[#8D7144] hover:to-[#B08D55] hover:shadow-2xl"
+              className="rounded-xl bg-gradient-to-r from-[#B08D55] to-[#CFB78D] px-8 py-6 text-lg font-bold text-[#1D2D44] shadow-xl shadow-[#B08D55]/30 transition-all hover:from-[#8D7144] hover:to-[#B08D55] hover:shadow-2xl focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1D2D44]"
             >
               <Link href={JAN_URL}>
                 See the January Trip

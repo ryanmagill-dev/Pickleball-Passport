@@ -148,7 +148,7 @@ export function January14Page({ showTripHelper = false }: { showTripHelper?: boo
 
           {/* What's included */}
           <div className="bg-white rounded-2xl border border-[#B08D55]/10 shadow-sm p-6">
-            <h4 className="text-sm font-semibold text-[#1D2D44] mb-4 uppercase tracking-wide">Extension Includes</h4>
+            <h3 className="text-sm font-semibold text-[#1D2D44] mb-4 uppercase tracking-wide">Extension Includes</h3>
             <div className="grid sm:grid-cols-2 gap-y-2.5 gap-x-8">
               {phuketIncludes.map((item) => (
                 <div key={item} className="flex items-start gap-2.5">

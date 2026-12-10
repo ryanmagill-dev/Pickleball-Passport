@@ -292,7 +292,7 @@ function TripDetailsHuaHinFeb() {
 
       {/* Route Visual */}
       <div className="bg-gradient-to-r from-[#1D2D44] to-[#495F87] rounded-2xl p-6 text-white">
-        <h3 className="font-serif text-lg font-bold mb-4">The Route</h3>
+        <h2 className="font-serif text-lg font-bold mb-4">The Route</h2>
         <div className="flex items-center gap-3 text-sm flex-wrap">
           <span className="px-3 py-1.5 rounded-full bg-white/20 font-medium">Our 5-Star Bangkok Hotel (4 nights)</span>
           <span className="text-[#B08D55]">&rarr;</span>
@@ -302,9 +302,9 @@ function TripDetailsHuaHinFeb() {
       </div>
 
       <div>
-        <h3 className="font-serif text-2xl font-bold text-[#1D2D44] mb-6">
+        <h2 className="font-serif text-2xl font-bold text-[#1D2D44] mb-6">
           What&apos;s Included
-        </h3>
+        </h2>
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-3">
           {includedItems.map((item, idx) => (
             <div key={idx} className="flex items-start gap-3">
@@ -316,9 +316,9 @@ function TripDetailsHuaHinFeb() {
       </div>
 
       <div>
-        <h3 className="font-serif text-2xl font-bold text-[#1D2D44] mb-6">
+        <h2 className="font-serif text-2xl font-bold text-[#1D2D44] mb-6">
           Extras (Not Included)
-        </h3>
+        </h2>
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-3">
           {extrasItems.map((item, idx) => (
             <div key={idx} className="flex items-start gap-3">
