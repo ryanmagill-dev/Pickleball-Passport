@@ -143,9 +143,9 @@ export function Footer() {
               <Sun className="w-4 h-4 text-[#B08D55]" />
               Get in Touch
             </div>
-            <h3 className="text-3xl font-serif font-bold text-[#1D2D44] mb-3">
+            <h2 className="text-3xl font-serif font-bold text-[#1D2D44] mb-3">
               Questions? Reach Out
-            </h3>
+            </h2>
             <p className="text-[#1D2D44]/70 mb-8 text-lg">
               Tell us a little about yourself and our team will get back to you.
             </p>
@@ -249,10 +249,10 @@ export function Footer() {
 
             {/* Explore Links */}
             <div>
-              <h3 className="text-[#B08D55] font-serif font-bold text-lg mb-6 flex items-center gap-2">
+              <h2 className="text-[#B08D55] font-serif font-bold text-lg mb-6 flex items-center gap-2">
                 <Waves className="w-5 h-5" />
                 Explore
-              </h3>
+              </h2>
               <ul className="space-y-4">
                 {navigation.explore.map((item) => (
                   <li key={item.name}>
@@ -270,10 +270,10 @@ export function Footer() {
 
             {/* Company Links */}
             <div>
-              <h3 className="text-[#B08D55] font-serif font-bold text-lg mb-6 flex items-center gap-2">
+              <h2 className="text-[#B08D55] font-serif font-bold text-lg mb-6 flex items-center gap-2">
                 <Sun className="w-5 h-5" />
                 Company
-              </h3>
+              </h2>
               <ul className="space-y-4">
                 {navigation.company.map((item) => (
                   <li key={item.name}>
@@ -291,9 +291,9 @@ export function Footer() {
 
             {/* Legal Links */}
             <div>
-              <h3 className="text-[#B08D55] font-serif font-bold text-lg mb-6">
+              <h2 className="text-[#B08D55] font-serif font-bold text-lg mb-6">
                 Legal
-              </h3>
+              </h2>
               <ul className="space-y-4">
                 {navigation.legal.map((item) => (
                   <li key={item.name}>

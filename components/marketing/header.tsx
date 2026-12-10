@@ -110,7 +110,7 @@ export function Header() {
             <LanguageSwitcher />
             <Button
               asChild
-              className="bg-gradient-to-r from-[#B08D55] to-[#CFB78D] hover:from-[#8D7144] hover:to-[#B08D55] text-[#1D2D44] font-semibold shadow-lg shadow-[#B08D55]/30 transition-all hover:shadow-xl hover:shadow-[#B08D55]/40"
+              className="bg-gradient-to-r from-[#B08D55] to-[#CFB78D] hover:from-[#8D7144] hover:to-[#B08D55] text-[#1D2D44] font-semibold shadow-lg shadow-[#B08D55]/30 transition-all hover:shadow-xl hover:shadow-[#B08D55]/40 focus-visible:ring-2 focus-visible:ring-[#1D2D44] focus-visible:ring-offset-2"
             >
               <Link href={JAN_URL}>
                 <Sparkles className="mr-2 h-4 w-4" />
